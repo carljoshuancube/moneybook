@@ -188,3 +188,9 @@ grant execute on all functions in schema public to authenticated;
 -- ---------- couples: join requests ----------
 -- join_requests table, send_join_request, respond_join_request, cancel_join_request,
 -- leave_book and my_requests were added on 2026-12-30; see db/joint.sql.
+
+-- ---------- personal items (0-100 list) ----------
+create table if not exists public.personal_items(user_id text not null default auth.user_id(), col text not null, id text not null, data jsonb not null default '{}', updated_at timestamptz not null default now(), primary key(user_id,col,id));
+alter table public.personal_items enable row level security;
+-- policy personal_own: user_id = auth.user_id() for all operations
+-- earn() also awards 'wish' (2 pts, 10 a day) and 'wishdone' (10 pts, 5 a day)

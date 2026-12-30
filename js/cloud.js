@@ -135,7 +135,7 @@ async function bootCloud(isNew){
     const want=localStorage.getItem('mb-book');BOOK=BOOKS.find(b=>b.id===want)||BOOKS[0];
     MODE='real';await loadBook();
     rpc('claim_admin').then(a=>{ISADMIN=!!a;render();if(ISADMIN&&localStorage.getItem('mb-mode')==='admin'&&ACT.admin)setTimeout(()=>ACT.admin(),400)}).catch(()=>{});
-    loadRequests();loadPeople();
+    loadRequests();loadPeople();loadHundred();
     if(isNew)earn('register');earn('daily');loadPoints();loadCMS();
     rememberUser();
     if(isNew&&!PROFILE.photo){authStep('photo');return}

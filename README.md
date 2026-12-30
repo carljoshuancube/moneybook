@@ -14,7 +14,10 @@ A mobile-first money app: record deposits, expenses and transfers across busines
 - **Loyalty card**: points for using the app (rules and daily caps enforced in the database), Bronze to Platinum tiers.
 - **Feature tour** for new members, and **Backstage** for admins to publish tips and deals, see members and add admins.
 - **Fold Menu** navigation, dark/light themes and 8 accent colours.
-- **Demo mode** with made-up data for visitors.
+- **0–100**: a personal list of up to 100 desires in three groups. *You* things have dates, times, reminders and calendar export; *Money* things have prices, quantities, extra costs, savings and a monthly saving target; *God* things are prayer notes that can be marked answered with a testimony. Saved per person in `personal_items`.
+- **Joint books**: couples send a request to join (invite into my book, or ask to join theirs); the partner accepts from their dashboard.
+- **Admin/User switch** for admins, with an admin dashboard in Backstage.
+- **Demo**: the fictional Moyo family (Moyo Events & Catering, Harare) with four months of records and every section filled. Open it from the welcome screen or at `/#demo`. Nothing in the demo is saved.
 
 ## How it's built
 

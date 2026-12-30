@@ -17,13 +17,12 @@ function reqCard(r){const inn=r.direction==='in';const what=r.kind==='invite'?(i
   return `<div class="req ${inn&&r.status==='pending'?'hot':''}"><span class="rav">${esc((r.name||'?')[0])}</span><div><b>${esc(r.name)}</b><small>${esc(r.email)}</small><p>${esc(what)}${r.message?` · “${esc(r.message)}”`:''}</p>
    ${r.status==='pending'?(inn?`<div class="mini"><button class="acc2" data-racc="${r.id}">${ic('check')}Accept</button><button data-rdec="${r.id}">${ic('x')}Decline</button></div>`:`<div class="mini"><span class="st">Waiting</span><button data-rcan="${r.id}">Cancel request</button></div>`):`<span class="st ${r.status==='accepted'?'ok':'bad'}">${esc(r.status[0].toUpperCase()+r.status.slice(1))}</span>`}</div></div>`}
 function vPartners(){
-  if(MODE==='demo')return `<h1 class="vt">Joint book</h1><div class="jhero"><div><b>Share one money book as a couple</b><p>Register, then send your partner a request. When they accept, you both see and edit the same accounts, papers, budgets and goals.</p></div></div><p class="notice"><span>Joint books need a real account. Sign out of the demo and register to try it.</span></p>`;
   const inc=pendingIn(),out=REQS.filter(r=>r.direction==='out'&&r.status==='pending'),hist=REQS.filter(r=>r.status!=='pending');
   const cur=BOOKS.find(b=>b.id===BOOK.id)||{};
   return `<h1 class="vt">Joint book</h1>
   ${inc.length?`<section class="sec" style="margin-top:0"><div class="sh"><h2>Requests for you</h2><span class="badge2">${inc.length}</span></div>${inc.map(reqCard).join('')}</section>`:''}
   <section class="jhero"><div class="jpeople">${(PEOPLE.length?PEOPLE:[{name:PROFILE.name}]).map(p=>`<span class="rav big">${esc((p.name||'?')[0])}</span>`).join('')}</div>
-   <div><small>Open now</small><b>${esc(cur.mine?'My money book':'Joint book')}</b><p>${PEOPLE.length>1?'Shared by '+PEOPLE.map(p=>esc(p.name.split(' ')[0])).join(' and '):'Only you can see this book'}</p></div></section>
+   <div><small>Open now</small><b>${esc(PEOPLE.length>1?'Joint money book':cur.mine?'My money book':'Joint book')}</b><p>${PEOPLE.length>1?'Shared by '+PEOPLE.map(p=>esc(p.name.split(' ')[0])).join(' and '):'Only you can see this book'}</p></div></section>
   ${BOOKS.length>1?`<section class="sec"><div class="sh"><h2>Your books</h2></div><div class="card">${BOOKS.map(b=>`<button class="row" data-book="${b.id}"><span class="ri ${b.id===BOOK.id?'in':''}">${ic(b.id===BOOK.id?'check':'list')}</span><span class="rt"><b>${b.mine?'My money book':'Joint book'}</b><small>${b.id===BOOK.id?'Open now':'Tap to switch'}${b.mine?'':' · shared with you'}</small></span>${!b.mine?`<span class="mini" style="margin:0"><button data-leave="${b.id}">Leave</button></span>`:''}</button>`).join('')}</div></section>`:''}
   <section class="sec"><div class="sh"><h2>Add your partner</h2></div><form class="card f" id="jform">
    <p class="hint" style="margin:0">Your partner needs a Money Book account first. Then send a request; they accept from their own dashboard.</p>
@@ -36,7 +35,7 @@ function vPartners(){
   <p class="notice"><span>Tip: mark a shared bank account or card as <b>Joint</b> when you add it, so it shows under Joint on the dashboard.</span></p>
   ${hist.length?`<section class="sec"><div class="sh"><h2>Recent</h2></div>${hist.slice(0,6).map(reqCard).join('')}</section>`:''}`}
 VIEWS.partners=vPartners;
-AFTER.push(()=>{const f=$('#jform');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(f));const btn=f.querySelector('.btn');btn.disabled=true;
+AFTER.push(()=>{const f=$('#jform');if(!f)return;f.onsubmit=async e=>{e.preventDefault();if(MODE==='demo'){toast('In the demo nothing is sent. Register to invite your partner.');return}const fd=Object.fromEntries(new FormData(f));const btn=f.querySelector('.btn');btn.disabled=true;
   try{const nm=await rpc('send_join_request',{p_email:fd.email.trim(),p_kind:fd.kind,p_message:fd.message||null});toast('Request sent to '+(nm||fd.email));earn('share');await loadRequests();render()}catch(x){toast(friendly(x))}btn.disabled=false}});
 
 async function switchBook(id){const nb=BOOKS.find(x=>x.id===id);if(!nb)return;try{await flush()}catch(e){}BOOK=nb;ui.loading=true;render();try{await loadBook();await loadPeople()}catch(e){toast(friendly(e))}ui.loading=false;ui.view='home';render();toast('Opened '+(nb.mine?'your own book':'the joint book'))}

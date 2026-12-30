@@ -255,3 +255,36 @@ html:not(.fm-drawer) .fchev .fl b{display:none}
 .reqhome{display:grid;gap:10px;margin-bottom:14px}
 .rh{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid var(--acc);border-radius:20px;padding:12px 14px}
 .rh b{font-size:15px}.rh .mini{margin-top:6px}
+
+/* ---------- 0-100 ---------- */
+.hhero{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(140deg,#1a2215,#0b0d0a);color:#eef6ea;border-radius:28px;padding:20px}
+.hhero small{font-weight:700;opacity:.7}.hhero b{display:block;font-size:clamp(46px,14vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}.hhero b span{font-size:.4em;opacity:.55;margin-left:4px}
+.hhero p{margin:6px 0 10px;opacity:.85;font-size:14px}.hleg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:700}.hleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.hrings{width:min(120px,32vw);flex:none}
+.htiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.htile{display:grid;gap:4px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:12px;align-content:start;position:relative;overflow:hidden}
+.htile::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--hc)}
+.htile b{font-size:15px}.htile small{color:var(--mute);font-size:12px;line-height:1.3}
+.htile em{font-style:normal;margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px;background:var(--hc);color:var(--ho);border-radius:99px;padding:6px 10px;justify-self:start}
+.htile em svg,.hic svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4}
+.hic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 20%,transparent);color:var(--ink)}
+.hic svg{width:18px;height:18px}
+@media(max-width:420px){.htile small{display:none}}
+.hup{display:grid;gap:8px}.hup button{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:10px 12px}
+.hup button>b{font-size:24px;line-height:1;width:44px;text-align:center}.hup button>small{margin:-2px 0 0 -54px;width:44px;text-align:center;align-self:flex-end;font-size:11px;font-weight:800;color:var(--mute);padding-bottom:6px}
+.hup span{display:grid;margin-left:6px}.hup strong{font-size:15px}.hup em{font-style:normal;font-size:13px;color:var(--mute)}
+.hlist{display:grid;gap:8px;margin-top:6px}
+.hrow{display:flex;gap:10px;align-items:stretch;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--hc);border-radius:18px;padding:8px 10px 8px 8px}
+.hchk{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--hc);background:none;color:transparent;display:grid;place-items:center;align-self:center}
+.hchk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hchk[aria-pressed=true]{background:var(--hc);color:#11160e}
+.hbody{flex:1;display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:0;color:inherit}
+.hnum{font-size:12px;font-weight:800;color:var(--mute);width:24px;flex:none;text-align:center}
+.htx{flex:1;display:grid;gap:3px}.htx b{font-size:15px;line-height:1.3}.htx em{font-style:normal;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hmeta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;font-weight:600;color:var(--mute)}.hmeta span{display:inline-flex;align-items:center;gap:4px}.hmeta svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2}
+.hmeta .late{color:var(--out)}
+.hright{display:grid;justify-items:end;gap:4px;flex:none;width:74px}.hright small{font-size:11px;font-weight:700;color:var(--mute)}
+.hbar{width:70px;height:7px;border-radius:9px;background:var(--card2);overflow:hidden}.hbar i{display:block;height:100%;background:var(--hc)}
+.hrow.done .htx b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
+.hcap{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:800;font-size:13px;background:var(--hc);color:var(--ho);padding:6px 12px;border-radius:99px;justify-self:start}.hcap svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4}
+.link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:-2px;margin-right:4px}
