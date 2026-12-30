@@ -27,7 +27,7 @@ function pendRow(p) {
 }
 function approvalsHTML(full) {
   const open = pendOpen(), dec = PENDING.filter(p => p.declined);
-  return `<div class="card pcard"><div class="sh"><h2>Waiting for approval <em class="pbadge">${open.length}</em></h2>${full ? '' : `<button class="link" data-bscat="approve">See all</button>`}</div>
+  return `<div class="card pcard"><div class="sh"><h2>Waiting for approval ${open.length ? `<em class="pbadge">${open.length}</em>` : ''}</h2>${full ? '' : `<button class="link" data-bscat="approve">See all</button>`}</div>
   <p class="hint">New members can't use the app until you approve them. Only approve people you know.</p>
   ${open.map(pendRow).join('') || '<p class="empty">Nobody is waiting. New registrations show here.</p>'}</div>
   ${full && dec.length ? `<div class="card pcard" style="margin-top:12px"><div class="sh"><h2>Declined</h2></div>${dec.map(pendRow).join('')}</div>` : ''}`;

@@ -415,3 +415,4 @@ body.inchat #fab{display:none}
 .top{gap:8px}.top .who{min-width:0}.top .who b,.top .who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 @media(max-width:430px){.top .ib{width:40px;height:40px}.top .ava{width:40px;height:40px}}
 .cpill:focus-within{box-shadow:0 14px 30px -10px #0004,0 0 0 3px #11160e}.cpill textarea:focus-visible{outline:0}
+.bscube{display:flex!important;align-items:center;gap:8px}.btn .cubebot{margin-right:2px}.fmi .fic .cubebot{width:24px;height:24px}

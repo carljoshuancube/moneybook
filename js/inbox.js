@@ -216,3 +216,18 @@ AFTER.push(() => {
   paintInboxBadge();
 });
 if (typeof TOUR !== 'undefined') { const i = TOUR.findIndex(t => t.s === '#sendToday'); TOUR.splice(i < 0 ? TOUR.length : i, 0, {v: 'home', s: '#inboxBtn', t: 'Inbox', x: 'Chat with your partner in a joint book, and get news about the app from CUBE AI.'}); }
+
+/* admin shortcuts to the CUBE AI composer: Fold Menu, Backstage menu and Backstage dashboard */
+function openCubeNews() { if (!$('#bs').hidden) closeBS(); if (innerWidth < 900) fmState('folded'); openThread('cube'); setTimeout(() => $('#chatHost .ctitle')?.focus({preventScroll: true}), 150); }
+ACT.cubeNews = openCubeNews;
+{ const base = renderMenu; const neo = function () {
+    base(); const fm = $('#fm'), bs = fm && fm.querySelector('[data-act=admin]');
+    if (bs && ISADMIN && !fm.querySelector('[data-act=cubeNews]')) bs.insertAdjacentHTML('afterend', `<button class="fmi" data-act="cubeNews" aria-label="Send CUBE AI news"><span class="fic">${cubeBot(24)}</span><span class="fl"><b>Send CUBE AI news</b><small>Message and push to all members</small></span></button>`);
+  };
+  const i = AFTER.indexOf(base); if (i >= 0) AFTER[i] = neo; renderMenu = neo; }
+{ const base = paintBS; paintBS = function () {
+    base(); const nav = $('#bs .bsc'), first = nav && nav.querySelector('[data-bscat]');
+    if (first && !nav.querySelector('[data-act=cubeNews]')) first.insertAdjacentHTML('afterend', `<button data-act="cubeNews" class="bscube">${cubeBot(22)}Send CUBE AI news<em></em></button>`);
+    const cta = BS.cat === 'dash' && $('#bs .bsm.wide .cta');
+    if (cta && !cta.querySelector('[data-act=cubeNews]')) cta.insertAdjacentHTML('afterbegin', `<button class="btn p" data-act="cubeNews">${cubeBot(22)}Send CUBE AI news</button>`);
+  }; }
