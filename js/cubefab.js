@@ -23,20 +23,22 @@
   const unreadMsgs = () => (typeof unreadAll === 'function' && MODE ? unreadAll() : 0);
   const count = () => MODE ? newTips().length + unreadMsgs() : 0;
 
+  const fromReal = () => { try { return sessionStorage.getItem('mb-from-real') === '1'; } catch (e) { return false; } };
+  ACT.backReal = () => { try { if (fromReal()) sessionStorage.setItem('mb-back', '1'); sessionStorage.removeItem('mb-from-real'); } catch (e) {} location.reload(); };
   const where = () => MODE === 'demo' ? 'demo' : MODE === 'real' ? 'app' : 'welcome';
   function paintPop() {
     const w = where(), tips = newTips().slice(0, 3), un = unreadMsgs();
     const head = {
       welcome: ['Hi, I\'m CUBE AI 👋', 'Would you like to look around a demo account first? It\'s filled with a made-up family and business, so you can try every feature. Nothing you do there is saved.'],
       app: ['Hi' + (PROFILE && PROFILE.name ? ' ' + PROFILE.name.split(' ')[0] : '') + ' 👋', (tips.length || un) ? 'Here\'s what\'s new for you.' : 'You\'re all caught up. Want to look around the demo account? Your own money book stays safely saved.'],
-      demo: ['You\'re in the demo 🎉', 'Every name and figure here is made up. Take the guided tour, or leave the demo to sign in or create your own account.'],
+      demo: ['You\'re in the demo 🎉', fromReal() ? 'Every name and figure here is made up. Your own money book is saved. Tap Back to my money book to return to it.' : 'Every name and figure here is made up. Take the guided tour, or leave the demo to sign in or create your own account.'],
     }[w];
     const items = w === 'welcome' ? '' : [
       un ? `<button type="button" class="cpi" data-cp="inbox"><span>💬</span><span><b>${un} unread message${un === 1 ? '' : 's'}</b><small>Open your Inbox</small></span></button>` : '',
       ...tips.map(t => `<button type="button" class="cpi" data-cp="tip" data-id="${esc(t.id)}"><span>💡</span><span><b>${esc(t.title)}</b><small>${esc(t.cat || 'Money tip')} · ${+t.mins || 2} min read</small></span></button>`),
     ].join('');
     const btns = w === 'demo'
-      ? '<button type="button" class="btn g" data-cp="leave">Leave demo</button><button type="button" class="btn p" data-cp="tour">Take the tour</button>'
+      ? (fromReal() ? '<button type="button" class="btn g" data-cp="tour">Take the tour</button><button type="button" class="btn p" data-cp="back">Back to my money book</button>' : '<button type="button" class="btn g" data-cp="leave">Leave demo</button><button type="button" class="btn p" data-cp="tour">Take the tour</button>')
       : w === 'welcome' ? '<button type="button" class="btn g" data-cp="no">Not now</button><button type="button" class="btn p" data-cp="demo">Yes, show me the demo</button>'
       : `<button type="button" class="btn g" data-cp="demo">View the demo</button><button type="button" class="btn p" data-cp="tips">All money tips</button>`;
     pop.innerHTML = `<div class="cpbot">${cubeBot(44)}</div><b id="cpq">${esc(head[0])}</b><p>${esc(head[1])}</p>
@@ -55,9 +57,9 @@
     const a = b.dataset.cp;
     if (a === 'mute') { muted = !muted; LS('mb-cube-mute', muted); if (muted) hideTip(); paintBadge(); paintPop(); toast(muted ? 'CUBE AI muted: numbers only' : 'CUBE AI pop-ups are back on'); return; }
     closePop();
-    if (a === 'demo') { if (MODE === 'real') { toast('Saving your money book…'); try { await flush(); } catch (x) {} } startDemo(); }
+    if (a === 'demo') { if (MODE === 'real') { toast('Saving your money book…'); try { await flush(); } catch (x) {} try { sessionStorage.setItem('mb-from-real', '1'); } catch (x) {} } startDemo(); }
     else if (a === 'tour') startTour();
-    else if (a === 'leave') location.reload();
+    else if (a === 'leave' || a === 'back') ACT.backReal();
     else if (a === 'tip') readTip(b.dataset.id);
     else if (a === 'inbox' && typeof openThread === 'function') openThread(null);
     else if (a === 'tips') { ui.view = 'tips'; render(); scrollTo(0, 0); }

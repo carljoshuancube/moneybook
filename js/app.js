@@ -107,7 +107,7 @@ function render(){
  draw();AFTER.forEach(f=>{try{f()}catch(e){console.error(e)}});sync();
 }
 const ownChips=(k)=>`<div class="chips">${['All',...OWNK].map(o=>`<button class="chip" data-own="${k}:${o}" aria-pressed="${ui[k]===o}">${o==='All'?'All accounts':esc(ownShort(o))}</button>`).join('')}</div>`;
-const sampleNote=()=>MODE==='demo'?`<div class="notice"><span>Demo mode: every name and figure here is made up.</span><button data-act="signOut">Sign out</button></div>`:'';
+const sampleNote=()=>MODE==='demo'?`<div class="notice"><span>Demo mode: every name and figure here is made up.</span>${(()=>{try{return sessionStorage.getItem('mb-from-real')==='1'}catch(e){return false}})()?'<button data-act="backReal">Back to my money book</button>':'<button data-act="signOut">Sign out</button>'}</div>`:'';
 function txRow(t){const a=accOf(t.acc),b=accOf(t.to);const cls=t.type==='tr'?'':t.type;
  return `<button class="row" data-edit-tx="${t.id}"><span class="ri ${cls}">${ic(t.type==='tr'?'tr':t.type)}</span><span class="rt"><b>${esc(t.type==='tr'?'Transfer':t.cat)}</b><small>${esc(t.note||'')}${t.note?' · ':''}${esc(a?a.name:'?')}${b?' → '+esc(b.name):''}</small></span><span class="amt num ${cls}">${t.type==='in'?'+':t.type==='out'?'−':''}${money(t.amount)}<small>${nice(t.date,{day:'numeric',month:'short'})}</small></span></button>`}
 function vHome(){

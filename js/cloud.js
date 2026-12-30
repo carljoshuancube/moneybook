@@ -230,5 +230,6 @@ function enterApp(){ui.view=location.hash==='#admin'?'home':'home';ui.own='All';
   const id=location.hash.slice(1);if(id&&typeof openDeep==='function')setTimeout(()=>openDeep(id),300)}
 (async()=>{paintWelcome();authStep('start');
   const su=new URLSearchParams(location.search).get('signup');if(su){AUTH.email=su.trim().toLowerCase();history.replaceState(null,'',location.pathname);authStep('signup','Create your account with this email to see the request waiting for you.')}
-  try{const s=await session();if(s){AUTH.known={name:s.user.name||lastUser()?.name||'you',photo:lastUser()?.photo||''};if(AUTH.step==='start')authStep('start')}}catch(e){}
+  try{const s=await session();if(s){AUTH.known={name:s.user.name||lastUser()?.name||'you',photo:lastUser()?.photo||''};if(AUTH.step==='start')authStep('start');
+    let back=false;try{back=sessionStorage.getItem('mb-back')==='1';sessionStorage.removeItem('mb-back')}catch(e){}if(back)bootCloud()}}catch(e){}
 })();
