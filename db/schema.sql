@@ -179,3 +179,8 @@ revoke insert, update, delete on public.book_members from authenticated;
 revoke insert, delete on public.books from authenticated;
 grant usage, select on sequence public.points_id_seq to authenticated;
 grant execute on all functions in schema public to authenticated;
+
+-- Functions only for signed-in members (they all rely on auth.user_id()).
+revoke execute on all functions in schema public from public;
+revoke execute on all functions in schema public from anonymous;
+grant execute on all functions in schema public to authenticated;
