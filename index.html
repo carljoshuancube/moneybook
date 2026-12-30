@@ -43,13 +43,12 @@
     </svg>
     <span class="ishadow"></span>
   </div>
-  <div class="itext"><b>CUBE AI</b><small>Getting your Money Book ready…</small></div>
   <button class="iskip" id="iskip" type="button">Skip</button>
 </div>
 <script>(function(){var el=document.getElementById('intro');var go=true;try{go=!sessionStorage.getItem('mb-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;sessionStorage.setItem('mb-intro','1')}catch(e){}
 if(!go){el.remove();return}document.documentElement.classList.add('intro-on');
 var done=false,t1,t2,t3;function end(){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);el.classList.add('out');document.documentElement.classList.add('intro-reveal');t3=setTimeout(function(){el.remove();document.documentElement.classList.remove('intro-on','intro-reveal')},950)}
-t1=setTimeout(function(){el.classList.add('fly')},2700);t2=setTimeout(end,3050);
+if(location.hash!=='#introcap'){t1=setTimeout(function(){el.classList.add('fly')},10000);t2=setTimeout(end,10350)}window.introEnd=end;
 el.addEventListener('click',function(){el.classList.add('fly');setTimeout(end,250)});})();</script>
 <div class="welcome" id="welcome">
   <img id="wimg" src="welcome.jpg" alt="">

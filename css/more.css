@@ -574,7 +574,7 @@ body.inchat .toast{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 8px
 .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:14px;overflow:hidden;
  background:radial-gradient(55% 40% at 50% 42%,#4a6b12 0%,#1b260b 45%,#0a0c09 80%);color:#fff;clip-path:circle(150% at 50% 45%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
 .intro.out{clip-path:circle(0% at calc(100% - 49px) 55px)}
-.istage{position:relative;display:grid;justify-items:center;animation:iDrop .6s cubic-bezier(.3,1.6,.5,1) both}
+.istage{position:relative;display:grid;justify-items:center;animation:iDrop .6s cubic-bezier(.3,1.6,.5,1) both,iRoam 9.4s ease-in-out .6s both}
 .ibot{overflow:visible;filter:drop-shadow(0 18px 24px #0008)}
 .ibot .ib-all{transform-origin:60px 120px;animation:iDance .55s ease-in-out .6s infinite alternate}
 .ibot .ib-head{transform-origin:60px 75px;animation:iHead .55s ease-in-out .6s infinite alternate}
@@ -616,3 +616,16 @@ html.intro-reveal #wimg{animation:iZoom 1.2s ease-out both}
 @keyframes iBring{from{transform:translateY(60px);opacity:0}}
 @keyframes iZoom{from{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
+
+/* 10-second hop around the screen, ending back in the middle */
+@keyframes iRoam{
+ 0%{transform:translate(0,0)}
+ 6%{transform:translate(-14vw,-12vh) rotate(-8deg)}12%{transform:translate(-26vw,6vh)}
+ 18%{transform:translate(-10vw,-14vh) rotate(10deg)}24%{transform:translate(8vw,4vh)}
+ 30%{transform:translate(20vw,-16vh) rotate(-10deg)}36%{transform:translate(26vw,-2vh)}
+ 42%{transform:translate(14vw,-22vh) rotate(12deg)}48%{transform:translate(0,-12vh)}
+ 54%{transform:translate(-14vw,-26vh) rotate(-12deg)}60%{transform:translate(-24vw,-14vh)}
+ 66%{transform:translate(-8vw,4vh) rotate(8deg)}72%{transform:translate(10vw,14vh)}
+ 78%{transform:translate(22vw,2vh) rotate(-8deg)}84%{transform:translate(18vw,16vh)}
+ 90%{transform:translate(6vw,-6vh) rotate(6deg)}96%{transform:translate(0,4vh)}
+ 100%{transform:translate(0,0)}}
