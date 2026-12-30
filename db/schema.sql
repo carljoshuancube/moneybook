@@ -215,3 +215,10 @@ alter table public.profiles add column if not exists terms_version text, add col
 -- announcements(title, body, created_by, pushed): CUBE AI news; approved members read, admins write.
 -- push_subs(endpoint, user_id, p256dh, auth): each member's own Web Push subscriptions.
 -- push_targets() / drop_push(text[]): admin-only, used by api/push.js with the admin's own token.
+
+-- ---------- app use and ratings ----------
+-- profiles.last_seen is set by heartbeat() every minute while a member has the app open.
+-- rating_requests(question, active): the admin's "ask everyone to rate the app" (admins write, approved members read).
+-- ratings(user_id, req, stars 1-5, comment): one per member per request ('general' when rated from the menu).
+-- my_rating_prompt(): the newest active request this member hasn't answered.
+-- rating_summary(): admin-only average, star spread, members online now / today / this week, and recent reviews.
