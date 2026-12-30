@@ -570,3 +570,49 @@ body.cf-welcome .cubepop{left:auto;right:16px;bottom:auto;top:calc(max(16px,env(
 body.inchat .toast{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 8px)}
 @media(max-width:400px){.cb{padding:11px 16px 8px;font-size:15px}.cm.them.first .cb{padding-left:24px}.cm.them .cav{width:40px;height:40px;top:-12px}.cm.them{padding-left:26px}.cm{max-width:90%}}
 .chat{min-height:360px}
+/* ---------- intro: CUBE AI dances, then brings in the login page ---------- */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;align-content:center;gap:14px;overflow:hidden;
+ background:radial-gradient(55% 40% at 50% 42%,#4a6b12 0%,#1b260b 45%,#0a0c09 80%);color:#fff;clip-path:circle(150% at 50% 45%);transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.intro.out{clip-path:circle(0% at calc(100% - 49px) 55px)}
+.istage{position:relative;display:grid;justify-items:center;animation:iDrop .6s cubic-bezier(.3,1.6,.5,1) both}
+.ibot{overflow:visible;filter:drop-shadow(0 18px 24px #0008)}
+.ibot .ib-all{transform-origin:60px 120px;animation:iDance .55s ease-in-out .6s infinite alternate}
+.ibot .ib-head{transform-origin:60px 75px;animation:iHead .55s ease-in-out .6s infinite alternate}
+.ibot .ib-arml{transform-origin:36px 86px;animation:iArmL .55s ease-in-out .6s infinite alternate}
+.ibot .ib-armr{transform-origin:84px 86px;animation:iArmR .55s ease-in-out .6s infinite alternate}
+.ibot .ib-legl{transform-origin:48px 104px;animation:iLegL .55s ease-in-out .6s infinite alternate}
+.ibot .ib-legr{transform-origin:72px 104px;animation:iLegR .55s ease-in-out .6s infinite alternate}
+.ibot .ib-eyes{transform-origin:60px 44px;animation:iBlink 1.6s 1s infinite}
+.ibot .ib-bulb{animation:iBulb .55s .6s infinite alternate}
+.ibot .ib-heart{transform-origin:60px 91px;animation:iBeat .55s .6s infinite alternate}
+.ishadow{width:120px;height:16px;border-radius:50%;background:#000;opacity:.45;filter:blur(4px);margin-top:-6px;animation:iShadow .55s ease-in-out .6s infinite alternate}
+.itext{display:grid;justify-items:center;gap:2px;animation:iFade .6s .5s both}
+.itext b{font-size:26px;letter-spacing:.06em;color:#c6f432}.itext small{font-size:14px;color:#cdd5c2}
+.iskip{position:absolute;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 4px);left:50%;transform:translateX(-50%);border:1px solid #ffffff40;background:#ffffff14;color:#fff;border-radius:99px;padding:10px 20px;font:inherit;font-weight:700;font-size:14px}
+.inotes{position:absolute;inset:0;pointer-events:none}
+.inotes i{position:absolute;bottom:-40px;font-style:normal;font-size:30px;color:#c6f432;opacity:0;animation:iNote 2.6s ease-out infinite}
+.inotes i:nth-child(1){left:18%;animation-delay:.5s}.inotes i:nth-child(2){left:30%;animation-delay:1.1s;font-size:24px;color:#fff}.inotes i:nth-child(3){left:72%;animation-delay:.8s}
+.inotes i:nth-child(4){left:82%;animation-delay:1.4s;font-size:20px;color:#fff}.inotes i:nth-child(5){left:60%;animation-delay:1.8s;font-size:26px}.inotes i:nth-child(6){left:10%;animation-delay:2s;font-size:18px;color:#fff}
+.intro.fly .istage{animation:iFly .5s cubic-bezier(.6,0,.4,1) forwards}
+.intro.fly .itext,.intro.fly .iskip,.intro.fly .inotes{opacity:0;transition:opacity .25s}
+html.intro-on #cubeFab{opacity:0}
+html.intro-reveal #cubeFab{opacity:1;transition:opacity .3s .5s}
+html.intro-reveal .wbox{animation:iBring .9s cubic-bezier(.2,1.2,.4,1) .15s both}
+html.intro-reveal #wimg{animation:iZoom 1.2s ease-out both}
+@keyframes iDrop{0%{transform:translateY(-120vh) scaleY(1.1)}70%{transform:translateY(0) scale(1.08,.9)}100%{transform:none}}
+@keyframes iDance{from{transform:rotate(-9deg) translateY(0)}to{transform:rotate(9deg) translateY(-14px)}}
+@keyframes iHead{from{transform:rotate(7deg)}to{transform:rotate(-7deg)}}
+@keyframes iArmL{from{transform:rotate(20deg)}to{transform:rotate(-55deg)}}
+@keyframes iArmR{from{transform:rotate(55deg)}to{transform:rotate(-20deg)}}
+@keyframes iLegL{from{transform:rotate(-12deg)}to{transform:rotate(8deg) translateY(-3px)}}
+@keyframes iLegR{from{transform:rotate(-8deg) translateY(-3px)}to{transform:rotate(12deg)}}
+@keyframes iBlink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes iBulb{from{fill:#c6f432}to{fill:#fff}}
+@keyframes iBeat{from{transform:scale(1)}to{transform:scale(1.35)}}
+@keyframes iShadow{from{transform:scaleX(1);opacity:.45}to{transform:scaleX(.7);opacity:.25}}
+@keyframes iFade{from{opacity:0;transform:translateY(10px)}}
+@keyframes iNote{0%{opacity:0;transform:translateY(0) rotate(-10deg)}15%{opacity:1}100%{opacity:0;transform:translateY(-75vh) rotate(20deg)}}
+@keyframes iFly{to{transform:translate(calc(50vw - 49px),calc(-45vh + 55px)) scale(.36)}}
+@keyframes iBring{from{transform:translateY(60px);opacity:0}}
+@keyframes iZoom{from{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}

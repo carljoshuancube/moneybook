@@ -18,6 +18,39 @@
 <link rel="stylesheet" href="css/more.css">
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="inotes"><i>♪</i><i>♫</i><i>♪</i><i>✦</i><i>♫</i><i>✦</i></div>
+  <div class="istage">
+    <svg class="ibot" viewBox="0 0 120 140" width="170" height="198">
+      <g class="ib-all">
+        <g class="ib-legl"><rect x="44" y="102" width="10" height="20" rx="5" fill="#fff" stroke="#11160e" stroke-width="3"/><rect x="38" y="118" width="20" height="9" rx="4.5" fill="#fff" stroke="#11160e" stroke-width="3"/></g>
+        <g class="ib-legr"><rect x="66" y="102" width="10" height="20" rx="5" fill="#fff" stroke="#11160e" stroke-width="3"/><rect x="62" y="118" width="20" height="9" rx="4.5" fill="#fff" stroke="#11160e" stroke-width="3"/></g>
+        <g class="ib-arml"><path d="M36 86 L18 72" stroke="#11160e" stroke-width="9" stroke-linecap="round"/><path d="M36 86 L18 72" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="70" r="6" fill="#fff" stroke="#11160e" stroke-width="3"/></g>
+        <g class="ib-armr"><path d="M84 86 L102 72" stroke="#11160e" stroke-width="9" stroke-linecap="round"/><path d="M84 86 L102 72" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="104" cy="70" r="6" fill="#fff" stroke="#11160e" stroke-width="3"/></g>
+        <rect x="34" y="76" width="52" height="30" rx="12" fill="#fff" stroke="#11160e" stroke-width="3.5"/>
+        <circle class="ib-heart" cx="60" cy="91" r="5" fill="#c6f432" stroke="#11160e" stroke-width="2.5"/>
+        <g class="ib-head">
+          <line x1="60" y1="19" x2="60" y2="8" stroke="#11160e" stroke-width="7" stroke-linecap="round"/><line x1="60" y1="19" x2="60" y2="9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle class="ib-bulb" cx="60" cy="7" r="6" fill="#c6f432" stroke="#11160e" stroke-width="3"/>
+          <rect x="15" y="34" width="10" height="20" rx="5" fill="#11160e"/><rect x="95" y="34" width="10" height="20" rx="5" fill="#11160e"/>
+          <rect x="21" y="17" width="78" height="58" rx="22" fill="#c6f432" stroke="#11160e" stroke-width="4"/>
+          <rect x="31" y="28" width="58" height="36" rx="15" fill="#11160e"/>
+          <g class="ib-eyes"><ellipse cx="48" cy="44" rx="6" ry="7.5" fill="#fff"/><ellipse cx="72" cy="44" rx="6" ry="7.5" fill="#fff"/><circle cx="49.5" cy="42" r="2" fill="#11160e"/><circle cx="73.5" cy="42" r="2" fill="#11160e"/></g>
+          <path d="M51 53 q9 7 18 0" fill="none" stroke="#c6f432" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="38" cy="55" r="3" fill="#c6f432" opacity=".6"/><circle cx="82" cy="55" r="3" fill="#c6f432" opacity=".6"/>
+        </g>
+      </g>
+    </svg>
+    <span class="ishadow"></span>
+  </div>
+  <div class="itext"><b>CUBE AI</b><small>Getting your Money Book ready…</small></div>
+  <button class="iskip" id="iskip" type="button">Skip</button>
+</div>
+<script>(function(){var el=document.getElementById('intro');var go=true;try{go=!sessionStorage.getItem('mb-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;sessionStorage.setItem('mb-intro','1')}catch(e){}
+if(!go){el.remove();return}document.documentElement.classList.add('intro-on');
+var done=false,t1,t2,t3;function end(){if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);el.classList.add('out');document.documentElement.classList.add('intro-reveal');t3=setTimeout(function(){el.remove();document.documentElement.classList.remove('intro-on','intro-reveal')},950)}
+t1=setTimeout(function(){el.classList.add('fly')},2700);t2=setTimeout(end,3050);
+el.addEventListener('click',function(){el.classList.add('fly');setTimeout(end,250)});})();</script>
 <div class="welcome" id="welcome">
   <img id="wimg" src="welcome.jpg" alt="">
   <div class="wbox">
