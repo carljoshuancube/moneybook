@@ -9,7 +9,9 @@ function demoState(){
   const acc=[
    {id:'biz',name:'Moyo Events Business Account',owner:'biz',kind:'bank',open:5200},
    {id:'bizcard',name:'Business Visa',owner:'biz',kind:'card',open:1800,bank:'CBZ Bank',net:'Visa',ctype:'debit'},
-   {id:'cash',name:'Event Cash Box',owner:'biz',kind:'cash',open:350},
+   {id:'cash',name:'Event Cash Box',owner:'biz',kind:'cash',open:350,ccy:'USD'},
+   {id:'zig',name:'Rudo purse',owner:'me',kind:'cash',open:92.5,ccy:'ZWG',rate:0.037},
+   {id:'rand',name:'Rand for the Joburg trip',owner:'joint',kind:'cash',open:99,ccy:'ZAR',rate:0.055},
    {id:'rudo',name:'Rudo Personal Account',owner:'me',kind:'bank',open:1400},
    {id:'eco',name:'Rudo EcoCash Wallet',owner:'me',kind:'mobile',open:120},
    {id:'tendai',name:'Tendai Salary Account',owner:'partner',kind:'bank',open:2300},
