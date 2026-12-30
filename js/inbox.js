@@ -138,10 +138,19 @@ function paintThread() {
     ta.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && innerWidth >= 700) { e.preventDefault(); host.querySelector('#ccomp').requestSubmit(); } }; }
   const t2 = host.querySelector('.ctitle'); if (t2) t2.value = tdraft;
   const f = host.querySelector('#ccomp'); if (f) f.onsubmit = e => { e.preventDefault(); sendMsg(f); };
+  fitChat();
   const s2 = host.querySelector('#cscroll'); if (atBottom) s2.scrollTop = s2.scrollHeight; else if (sc) s2.scrollTop = sc.scrollTop;
   const lastAt = ms.length ? ms[ms.length - 1].at : ''; if (lastAt) markSeen(t.id, lastAt);
   paintInboxBadge();
 }
+/* the chat fills the screen below the header (and the admin switch), and shrinks when the keyboard opens */
+function fitChat() {
+  const c = document.querySelector('#chatHost .chat'); if (!c) return;
+  const vh = window.visualViewport ? visualViewport.height : innerHeight, top = c.getBoundingClientRect().top;
+  c.style.height = Math.max(360, Math.round(vh - Math.max(0, top) - 10)) + 'px';
+}
+window.visualViewport?.addEventListener('resize', () => { if (ui.view === 'inbox' && ui.thread) { fitChat(); const s = $('#cscroll'); if (s) s.scrollTop = s.scrollHeight; } });
+addEventListener('resize', () => { if (ui.view === 'inbox' && ui.thread) fitChat(); });
 function openThread(id) { ui.view = 'inbox'; ui.thread = id || null; emojiOpen = false; render(); scrollTo(0, 0); if (id) setTimeout(() => $('#chatHost textarea')?.focus({preventScroll: true}), 120); scheduleInbox(); }
 
 async function sendMsg(f) {

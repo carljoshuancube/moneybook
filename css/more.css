@@ -533,7 +533,7 @@ body.cf-welcome .cubepop{left:auto;right:16px;bottom:auto;top:calc(max(16px,env(
 .cubetip[hidden]{display:none}
 .cubetip small{font-size:12px;font-weight:800;opacity:.6;padding-right:30px}.cubetip b{font-size:16px;line-height:1.25}.cubetip p{margin:0;font-size:13.5px;line-height:1.4;opacity:.85}
 .ctb{display:flex;gap:8px;margin-top:6px}.cubetip .btn.p{background:#11160e;color:#c6f432}.cubetip .btn.g{background:#f0f3ea;color:#11160e;border-color:transparent}
-.ctx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#f0f3ea;display:grid;place-items:center;color:#11160e}.ctx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
+.ctclose{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#f0f3ea;display:grid;place-items:center;color:#11160e}.ctclose svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
 /* ---------- cash notes ---------- */
 .note{--nc:#2f6b3a;position:relative;width:100%;aspect-ratio:2.15;border-radius:10px;overflow:hidden;color:#fff;text-align:left;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:2px 10px;
  background:radial-gradient(70% 120% at 78% 50%,color-mix(in srgb,var(--nc) 55%,#fff) 0%,transparent 60%),linear-gradient(100deg,color-mix(in srgb,var(--nc) 85%,#000) 0%,var(--nc) 45%,color-mix(in srgb,var(--nc) 75%,#000) 100%);
@@ -557,3 +557,16 @@ body.cf-welcome .cubepop{left:auto;right:16px;bottom:auto;top:calc(max(16px,env(
 .acc.cashacc{border-radius:12px}
 @media (prefers-reduced-motion:reduce){.nslot{transition:none}}
 .nopen .wbtns{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+/* chat fixes for phones: bubbles size to their text, long links wrap, composer compact */
+.cm{width:fit-content;max-width:86%;min-width:0}
+.cm.them{padding-left:30px}
+.cb{flex:0 1 auto;min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}
+.cb .ctx{display:block}
+.cb a{word-break:break-all}
+.chat{height:auto}
+.ccomp{gap:6px;padding:8px 10px 10px}
+.ctitle{padding:9px 16px;font-size:16px}
+.cpush{font-size:12.5px;padding:0 6px}.cpush input{width:18px;height:18px}
+body.inchat .toast{bottom:auto;top:calc(max(12px,env(safe-area-inset-top)) + 8px)}
+@media(max-width:400px){.cb{padding:11px 16px 8px;font-size:15px}.cm.them.first .cb{padding-left:24px}.cm.them .cav{width:40px;height:40px;top:-12px}.cm.them{padding-left:26px}.cm{max-width:90%}}
+.chat{min-height:360px}

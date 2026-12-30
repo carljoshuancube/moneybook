@@ -83,7 +83,7 @@
     if (muted || !MODE || fab.hidden || !pop.hidden || document.hidden || !bub.hidden) return;
     const pool = newTips(), all = typeof tipsLive === 'function' ? tipsLive() : [];
     const t = pool[0] || all[Math.floor(Math.random() * all.length)]; if (!t) return;
-    bub.innerHTML = `<button type="button" class="ctx" data-ct="close" aria-label="Close">${ic('x')}</button>
+    bub.innerHTML = `<button type="button" class="ctclose" data-ct="close" aria-label="Close">${ic('x')}</button>
      <small>💡 ${esc(t.cat || 'Money tip')} · from Money tips</small><b>${esc(t.title)}</b><p>${esc(t.summary || '')}</p>
      <div class="ctb"><button type="button" class="btn p sm2" data-ct="read" data-id="${esc(t.id)}">Read it</button><button type="button" class="btn g sm2" data-ct="mute">Mute tips</button></div>`;
     bub.hidden = false; fab.classList.add('talking'); lastTipAt = Date.now();
