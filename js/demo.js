@@ -5,7 +5,7 @@
 
 function demoState(){
   let seed=20261230;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;const pick=a=>a[Math.floor(rnd()*a.length)];const amt=(a,b)=>Math.round((a+rnd()*(b-a))*2)/2;
-  const T=td(),days=120,start=add(T,-days);let n=0;const id=()=>'x'+(++n);
+  const T=td(),days=185,start=add(T,-days);let n=0;const id=()=>'x'+(++n);
   const acc=[
    {id:'biz',name:'Moyo Events Business Account',owner:'biz',kind:'bank',open:5200},
    {id:'bizcard',name:'Business Visa Card',owner:'biz',kind:'card',open:1800},
@@ -14,7 +14,9 @@ function demoState(){
    {id:'eco',name:'Rudo EcoCash Wallet',owner:'me',kind:'mobile',open:120},
    {id:'tendai',name:'Tendai Salary Account',owner:'partner',kind:'bank',open:2300},
    {id:'tcard',name:'Tendai Mastercard',owner:'partner',kind:'card',open:600},
-   {id:'joint',name:'Moyo Joint Household Account',owner:'joint',kind:'bank',open:1900}];
+   {id:'joint',name:'Moyo Joint Household Account',owner:'joint',kind:'bank',open:1900},
+   {id:'jsav',name:'Moyo Family Savings',owner:'joint',kind:'savings',open:2400},
+   {id:'unit',name:'Moyo Unit Trust',owner:'joint',kind:'invest',open:3000}];
   const tx=[];const T_=(date,type,amount,a,cat,note,to)=>tx.push({id:id(),date,type,amount,acc:a,cat,note,...(to?{to}:{})});
   const clients=['Harare Book Fair','St John\'s College PTA','Chiremba Church','Avondale Wedding (Chikore)','Pomona Office Year-end','Borrowdale Baby Shower','Ruwa Funeral Committee','Mt Pleasant Birthday (Dube)','Eastlea Graduation Lunch','Belgravia Corporate Breakfast'];
   for(let k=0;k<=days;k++){const d=add(start,k),dt=pd(d),wd=dt.getDay(),dom=dt.getDate();
@@ -40,6 +42,10 @@ function demoState(){
     if(dom===20||dom===6)T_(d,'tr',900,'biz','Transfer','Business Visa card repayment','bizcard');
     if(dom===4||dom===18)T_(d,'tr',45,'rudo','Transfer','EcoCash top-up','eco');
     if(dom===27)T_(d,'tr',260,'tendai','Transfer','Mastercard repayment','tcard');
+    if(dom===27)T_(d,'tr',250,'tendai','Transfer','Monthly savings','jsav');
+    if(dom===2)T_(d,'tr',120,'rudo','Transfer','Monthly savings','jsav');
+    if(dom===26)T_(d,'tr',150,'tendai','Transfer','Unit trust debit order','unit');
+    if(dom===16)T_(d,'out',amt(150,350),'biz','Investments','Business unit trust top-up');
     if(dom===10&&dt.getMonth()===0)T_(d,'out',1200,'joint','School fees','Term 1 school fees (2 children)');
     if(dom===12&&k>60&&k<70)T_(d,'out',210,'tendai','School fees','Uniforms and stationery');
   }
@@ -79,6 +85,8 @@ function demoState(){
    pb({supplier:'Greenfield Butchery',ref:'GB-552',desc:'Goat meat for the Avondale wedding',cat:'Stock & supplies',amount:640,date:add(T,-40),due:add(T,-10),owner:'biz',paid:640,pays:[{date:add(T,-12),amount:640,acc:'biz'}]})];
   bm.bill=payables[0].id;
   set.xcats={out:['Church pledge'],in:[]};
+  set.targets={rev:11500,exp:6400,inv:450,sav:500};
+  for(let k=0;k<6;k++){const d=new Date();d.setDate(20);d.setMonth(d.getMonth()-k);const ds_=ds(d);if(ds_<=T)(goals[0].log=goals[0].log||[]).push({date:ds_,amount:k%2?100:150})}
   return {sample:false,set,accounts:acc,tx,docs,recv,budgets,goals,payables};
 }
 function demoHundred(){const T=td(),c=(k,o)=>({id:'h'+uid(),cat:k,done:false,created:new Date(Date.now()-(60-o.n)*36e5*30).toISOString(),...o});let i=0;const N=()=>++i;
