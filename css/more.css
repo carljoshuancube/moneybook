@@ -515,3 +515,22 @@ body.cf-welcome .cubepop{left:auto;right:16px;bottom:auto;top:calc(max(16px,env(
 .cubepop .btn.g{background:#ffffffa6;color:#11160e;border-color:transparent}.cubepop .btn.p{background:#11160e;color:#c6f432}
 .cpx{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#ffffff8c;display:grid;place-items:center;color:#11160e}.cpx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4}
 @media (prefers-reduced-motion:reduce){.cubefab,.cubefab::after{animation:none}}
+.cfbadge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;background:var(--out,#ff5a4e);color:#fff;font-style:normal;font-size:12.5px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.cfbadge[hidden],.cfmute[hidden]{display:none}
+.cfmute{position:absolute;bottom:-4px;right:-6px;width:24px;height:24px;border-radius:50%;background:#11160e;display:grid;place-items:center;font-size:12px;box-shadow:0 0 0 2px #fff}
+.cubefab.muted{box-shadow:0 14px 30px -10px #000a,0 0 0 3px #8a9180}.cubefab.muted::after{animation:none}
+.cubefab.talking{animation:cfTalk .6s ease-in-out 3}
+@keyframes cfTalk{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-6deg)}60%{transform:translateY(-2px) rotate(5deg)}}
+.cubepop{max-height:calc(100svh - 120px);overflow-y:auto}
+.cpis{display:grid;gap:6px;margin:2px 0}
+.cpi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:center;text-align:left;border:0;border-radius:16px;background:#ffffffb3;color:#11160e;padding:10px 12px}
+.cpi>span:first-child{font-size:20px}.cpi b{display:block;font-size:14px;line-height:1.25}.cpi small{display:block;font-size:12px;opacity:.7}
+.cpi:hover,.cpi:focus-visible{background:#fff}
+.cpmute{border:0;background:#11160e14;color:#11160e;border-radius:99px;padding:10px 12px;font:inherit;font-size:13.5px;font-weight:800;margin-top:2px}
+.cpmute[aria-pressed=true]{background:#11160e;color:#c6f432}
+.cpnote{font-size:12px;opacity:.75;text-align:center}
+.cubetip{position:fixed;z-index:119;left:max(14px,calc(50% - 292px));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px);width:min(320px,calc(100vw - 28px));background:#fff;color:#11160e;border-radius:24px 24px 24px 6px;padding:14px 16px;box-shadow:0 24px 50px -18px #000c,0 0 0 3px #c6f432;display:grid;gap:4px;animation:rpUp .35s cubic-bezier(.2,1.3,.4,1)}
+.cubetip[hidden]{display:none}
+.cubetip small{font-size:12px;font-weight:800;opacity:.6;padding-right:30px}.cubetip b{font-size:16px;line-height:1.25}.cubetip p{margin:0;font-size:13.5px;line-height:1.4;opacity:.85}
+.ctb{display:flex;gap:8px;margin-top:6px}.cubetip .btn.p{background:#11160e;color:#c6f432}.cubetip .btn.g{background:#f0f3ea;color:#11160e;border-color:transparent}
+.ctx{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#f0f3ea;display:grid;place-items:center;color:#11160e}.ctx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4}
