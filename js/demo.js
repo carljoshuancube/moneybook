@@ -64,7 +64,22 @@ function demoState(){
   const budgets=[['Groceries',560,'joint'],['Rent',650,'joint'],['Utilities',110,'joint'],['Fuel & transport',320,'All'],['Airtime & data',110,'All'],['Dining out',140,'All'],['Stock & supplies',2400,'biz'],['Salaries & wages',1400,'biz'],['Household',90,'me']].map(([cat,limit,owner])=>({id:id(),cat,limit,owner}));
   const goals=[{id:id(),name:'Emergency fund (3 months)',target:9000,saved:5400,due:add(T,240),owner:'joint'},{id:id(),name:'Second-hand delivery truck',target:14000,saved:3900,due:add(T,420),owner:'biz'},{id:id(),name:'Term 2 school fees',target:1200,saved:780,due:add(T,95),owner:'joint'},{id:id(),name:'Family holiday in Kariba',target:1600,saved:1600,due:add(T,30),owner:'joint'},{id:id(),name:'Commercial kitchen equipment',target:6500,saved:1250,due:add(T,300),owner:'biz'}];
   const set={theme:'auto',accent:'lime',cur:'USD',company:'Moyo Events & Catering',phone:'+263 77 000 0000',logo:'none',email:'hello@moyoevents.example',address:'14 Greendale Avenue, Harare',pay:'Account name: Moyo Events & Catering\nBank: Demo Bank\nAccount no: 0000 0000 0000',signer:'Rudo Moyo',wa:'',names:{biz:'Moyo Events',me:'Rudo Moyo',partner:'Tendai Moyo',joint:'Joint'}};
-  return {sample:false,set,accounts:acc,tx,docs,recv,budgets,goals};
+  /* accounts payable: supplier invoices received and expenses still to pay */
+  const pb=(o)=>({id:id(),ref:'',notes:'',paid:0,pays:[],kind:'bill',...o});
+  const bm=recv.find(r=>r.supplier==='Bon Marche Wholesale');
+  const payables=[
+   pb({supplier:'Bon Marche Wholesale',ref:'BM-20931',desc:'Chicken and beef for the Chikore wedding (180 guests)',cat:'Stock & supplies',amount:1260,date:add(T,-1),due:add(T,13),owner:'biz',from:bm.id}),
+   pb({supplier:'Avondale Print Shop',ref:'AP-118',desc:'Menus and table cards, Eastlea graduation lunch',cat:'Stock & supplies',amount:320,date:add(T,-20),due:add(T,-6),owner:'biz',paid:100,pays:[{date:add(T,-14),amount:100,acc:'biz'}]}),
+   pb({supplier:'Harare Linen Hire',ref:'HLH-0457',desc:'Table linen for the St John\'s College PTA dinner',cat:'Stock & supplies',amount:210,date:add(T,-55),due:add(T,-41),owner:'biz'}),
+   pb({supplier:'Sunrise Gas Supplies',ref:'SG-3302',desc:'Two 48 kg gas refills for the kitchen',cat:'Stock & supplies',amount:168,date:add(T,-9),due:add(T,5),owner:'biz'}),
+   pb({supplier:'St Mary\'s Junior School',ref:'FEES-T1-27',desc:'Term 1 2027 school fees for Tanaka',cat:'School fees',amount:1150,date:add(T,-15),due:add(T,18),owner:'joint'}),
+   pb({kind:'expense',supplier:'Dr Chirwa\'s rooms',desc:'Balance on Tanaka\'s clinic visit',cat:'Medical',amount:45,date:add(T,-1),due:add(T,6),owner:'me'}),
+   pb({kind:'expense',supplier:'Mr Phiri (mechanic)',desc:'Brake pads fitted, pay on Friday',cat:'Fuel & transport',amount:95,date:add(T,-3),due:add(T,2),owner:'partner'}),
+   pb({kind:'expense',supplier:'Glen View Methodist Church',desc:'Building fund pledge, December',cat:'Church pledge',amount:100,date:add(T,-10),due:add(T,1),owner:'joint'}),
+   pb({supplier:'Greenfield Butchery',ref:'GB-552',desc:'Goat meat for the Avondale wedding',cat:'Stock & supplies',amount:640,date:add(T,-40),due:add(T,-10),owner:'biz',paid:640,pays:[{date:add(T,-12),amount:640,acc:'biz'}]})];
+  bm.bill=payables[0].id;
+  set.xcats={out:['Church pledge'],in:[]};
+  return {sample:false,set,accounts:acc,tx,docs,recv,budgets,goals,payables};
 }
 function demoHundred(){const T=td(),c=(k,o)=>({id:'h'+uid(),cat:k,done:false,created:new Date(Date.now()-(60-o.n)*36e5*30).toISOString(),...o});let i=0;const N=()=>++i;
   return [

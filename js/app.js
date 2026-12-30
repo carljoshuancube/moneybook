@@ -8,6 +8,18 @@ const VIEWS={},ACT={},CLICK=[],AFTER=[];
 const ACC={lime:['#c6f432','#11160e'],emerald:['#19c37d','#03150c'],ocean:['#2f8fff','#ffffff'],gold:['#f5b82e','#1a1204'],coral:['#ff6b57','#ffffff'],rose:['#ff4f8b','#ffffff'],violet:['#8a6cff','#ffffff'],mist:['#dfe6dc','#11160e']};
 const OUTC=['Groceries','Fuel & transport','Utilities','Rent','School fees','Salaries & wages','Stock & supplies','Airtime & data','Medical','Dining out','Bank charges','Household','Other'];
 const INC=['Sales','Client payment','Salary','Interest','Refund','Other income'];
+/* categories the family added through "Other" (shared with the book) */
+const xc=k=>(S.set.xcats&&S.set.xcats[k])||[];
+const outCats=()=>[...OUTC.filter(c=>c!=='Other'),...xc('out'),'Other'];
+const inCats=()=>[...INC.filter(c=>c!=='Other income'),...xc('in'),'Other income'];
+const isOther=c=>c==='Other'||c==='Other income';
+const otherRow=`<label id="lOther" hidden>What is the other?<input name="other" maxlength="40" placeholder="e.g. Car wash, Church pledge" autocomplete="off"></label>`;
+function wireOther(){const sel=sheet.querySelector('[name=cat]'),lab=sheet.querySelector('#lOther');if(!sel||!lab)return;const inp=lab.querySelector('input');
+  const upd=()=>{const on=isOther(sel.value)&&!sel.closest('[hidden]');lab.hidden=!on;inp.required=on;if(on&&document.activeElement===sel)setTimeout(()=>inp.focus(),50)};sel.addEventListener('change',upd);upd()}
+function pickCat(fd,kind){if(!isOther(fd.cat))return fd.cat;const v=(fd.other||'').trim().replace(/\s+/g,' ');
+  if(!v){toast('Say what the other is');sheet.querySelector('[name=other]')?.focus();return null}
+  const name=v[0].toUpperCase()+v.slice(1),all=kind==='in'?inCats():outCats(),hit=all.find(c=>c.toLowerCase()===name.toLowerCase());
+  if(hit)return hit;S.set.xcats=S.set.xcats||{out:[],in:[]};(S.set.xcats[kind]=S.set.xcats[kind]||[]).push(name);toast('Added "'+name+'" to your categories');return name}
 const LOGOS=[{"id":"leapfrog","name":"Leapfrog Intelligent Realities","bg":"#ffffff","w":428,"h":257},{"id":"chikafu","name":"Chikafu","bg":"#ffffff","w":560,"h":189},{"id":"nyami","name":"Nyami Festival","bg":"#ffffff","w":410,"h":560},{"id":"yumi","name":"Yumi Chikafu Food Preps","bg":"#ffffff","w":500,"h":500},{"id":"ruralbnb","name":"Rural BnB","bg":"#ffffff","w":365,"h":560},{"id":"365","name":"365 Travel","bg":"#ffd69e","w":560,"h":452},{"id":"comedyinc","name":"Comedy Inc","bg":"#1d1d1d","w":560,"h":445},{"id":"garnish","name":"Garnish Hospitality Consultants","bg":"#f5f4f0","w":560,"h":255},{"id":"fundd","name":"Fundd","bg":"#ffffff","w":560,"h":247},{"id":"thecapital","name":"The Capital","bg":"#1d1d1d","w":529,"h":560},{"id":"academy","name":"Carl Joshua Ncube's Academy","bg":"#ffffff","w":560,"h":230}];
 const logoOf=id=>LOGOS.find(l=>l.id===id);
 const tile=(id,cls='')=>{const l=logoOf(id);return l?`<span class="tile ${cls}" style="background:${l.bg}"><img src="logos/${l.id}.png" alt="${esc(l.name)}"></span>`:`<span class="tile none ${cls}">None</span>`};
@@ -63,7 +75,7 @@ goals:[
  {id:uid(),name:'Emergency fund',target:10000,saved:3200,due:add(T,300),owner:'All'},
  {id:uid(),name:'New delivery vehicle',target:25000,saved:6000,due:add(T,540),owner:'biz'}]});
 const freshState=(name)=>{const b=sampleState();return{sample:false,set:{...b.set,company:'',phone:'',email:'',address:'',pay:'',signer:name||'',wa:'',logo:'none',names:{biz:'Business',me:name||'Me',partner:'Partner'}},
- accounts:[{id:uid(),name:'Business account',owner:'biz',kind:'bank',open:0},{id:uid(),name:'Personal account',owner:'me',kind:'bank',open:0},{id:uid(),name:'My card',owner:'me',kind:'card',open:0},{id:uid(),name:'Mobile wallet',owner:'me',kind:'mobile',open:0}],tx:[],docs:[],recv:[],budgets:[],goals:[]}};
+ accounts:[{id:uid(),name:'Business account',owner:'biz',kind:'bank',open:0},{id:uid(),name:'Personal account',owner:'me',kind:'bank',open:0},{id:uid(),name:'My card',owner:'me',kind:'card',open:0},{id:uid(),name:'Mobile wallet',owner:'me',kind:'mobile',open:0}],tx:[],docs:[],recv:[],budgets:[],goals:[],payables:[]}};
 let S=sampleState();
 let PROFILE={name:'',photo:'',email:''};
 const ui={view:'home',own:'All',rType:'all',q:'',dTab:'quote',per:'day',from:T,to:T,rOwn:'All'};
@@ -127,7 +139,7 @@ function vRecords(){
 function vDocs(){
  const t=ui.dTab;let body;
  if(t==='recv'){body=S.recv.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<div class="doc"><div class="h"><span><b>${esc(r.supplier)}</b><small>${esc(r.desc)}</small><small>Received ${nice(r.date)} · valid to ${nice(r.valid)} · for ${esc(ownName(r.owner))}</small></span><span style="text-align:right"><b class="num">${money(r.amount)}</b><br><span class="st ${r.status==='Accepted'?'ok':r.status==='Declined'?'bad':''}">${esc(r.status)}</span></span></div>
- <div class="mini">${r.status==='Pending'?`<button data-recv-acc="${r.id}">${ic('check')}Accept</button><button data-recv-dec="${r.id}">${ic('x')}Decline</button>`:''}${r.status==='Accepted'?`<button data-recv-pay="${r.id}">${ic('out')}Record payment</button>`:''}<button data-edit-recv="${r.id}">${ic('edit')}Edit</button></div></div>`).join('')||'<p class="empty">No quotations received yet.</p>'}
+ <div class="mini">${r.status==='Pending'?`<button data-recv-acc="${r.id}">${ic('check')}Accept</button><button data-recv-dec="${r.id}">${ic('x')}Decline</button>`:''}${r.status==='Accepted'?(r.bill?`<button data-go="payables">${ic('inv')}In accounts payable</button>`:`<button data-recv-bill="${r.id}">${ic('inv')}Add to bills to pay</button><button data-recv-pay="${r.id}">${ic('out')}Record payment</button>`):''}<button data-edit-recv="${r.id}">${ic('edit')}Edit</button></div></div>`).join('')||'<p class="empty">No quotations received yet.</p>'}
  else{body=S.docs.filter(d=>d.kind===t).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(d=>{const tot=docTotal(d),bal2=tot-(+d.paid||0);return `<div class="doc"><div class="h"><span style="display:flex;gap:12px;align-items:flex-start">${tile(d.logo||S.set.logo,'sm')}<span><b>${esc(d.no)} · ${esc(d.client)}</b><small>${nice(d.date)} · ${t==='quote'?'valid to':'due'} ${nice(d.due)}</small>${t==='invoice'&&d.paid?`<small>Paid ${money(d.paid)} · owing ${money(bal2)}</small>`:''}</span></span><span style="text-align:right"><b class="num">${money(tot)}</b><br><span class="st ${/Paid|Accepted/.test(d.status)?'ok':/Overdue|Declined/.test(d.status)?'bad':''}">${esc(d.status)}</span></span></div>
  <div class="mini"><button data-doc-pdf="${d.id}">${ic('pdf')}PDF</button><button data-doc-wa="${d.id}">${ic('wa')}WhatsApp</button>${t==='quote'?`<button data-doc-conv="${d.id}">${ic('inv')}Make invoice</button>`:`${bal2>0.005?`<button data-doc-pay="${d.id}">${ic('in')}Record payment</button>`:''}`}<button data-edit-doc="${d.id}">${ic('edit')}Edit</button></div></div>`}).join('')||`<p class="empty">No ${t==='quote'?'quotations':'invoices'} yet.</p>`}
  const lbl={quote:'New quotation',invoice:'New invoice',recv:'Log received quote'};
@@ -193,15 +205,18 @@ function txForm(t,type){const n=!t;t=t||{type:type||'out',amount:'',date:td(),ac
  <div class="seg" style="margin:0">${[['in','Deposit'],['out','Expense'],['tr','Transfer']].map(([k,l])=>`<button type="button" data-ttype="${k}" aria-pressed="${t.type===k}">${l}</button>`).join('')}</div>
  <input type="hidden" name="type" value="${t.type}">
  <input class="amtin" name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" required placeholder="0.00" value="${t.amount}" aria-label="Amount">
- <div class="two"><label>Date<input type="date" name="date" value="${t.date}" required></label><label id="lCat">Category<select name="cat">${opt(t.type==='in'?INC:OUTC,t.cat)}</select></label></div>
+ <div class="two"><label>Date<input type="date" name="date" value="${t.date}" required></label><label id="lCat">Category<select name="cat">${opt(t.type==='in'?inCats():outCats(),t.cat)}</select></label></div>
+ ${otherRow}
  <label><span id="lAcc">${t.type==='in'?'Into account':'From account'}</span><select name="acc">${accOpts(t.acc)}</select></label>
  <label id="lTo" ${t.type==='tr'?'':'hidden'}>To account<select name="to">${accOpts(t.to)}</select></label>
  <label>Note<input name="note" value="${esc(t.note)}" placeholder="What was it for?"></label>`,fd=>{
-  const v={type:fd.type,amount:+fd.amount,date:fd.date,acc:fd.acc,to:fd.type==='tr'?fd.to:undefined,cat:fd.type==='tr'?'Transfer':fd.cat,note:fd.note.trim()};
+  const cat=fd.type==='tr'?'Transfer':pickCat(fd,fd.type);if(!cat)return false;
+  const v={type:fd.type,amount:+fd.amount,date:fd.date,acc:fd.acc,to:fd.type==='tr'?fd.to:undefined,cat,note:fd.note.trim()};
   if(v.type==='tr'&&v.to===v.acc){toast('Pick two different accounts');return false}
   if(n){S.tx.push({id:uid(),...v});toast('Saved');earn('tx')}else Object.assign(t,v)},{del:n?null:()=>remove('tx',t.id,'Transaction'),noFocus:!n});
  sheet.querySelectorAll('[data-ttype]').forEach(b=>b.onclick=()=>{const k=b.dataset.ttype;sheet.querySelectorAll('[data-ttype]').forEach(x=>x.setAttribute('aria-pressed',x===b));sheet.querySelector('[name=type]').value=k;
-  $('#lTo').hidden=k!=='tr';$('#lCat').hidden=k==='tr';$('#lAcc').textContent=k==='in'?'Into account':'From account';sheet.querySelector('[name=cat]').innerHTML=opt(k==='in'?INC:OUTC,'')});
+  $('#lTo').hidden=k!=='tr';$('#lCat').hidden=k==='tr';$('#lAcc').textContent=k==='in'?'Into account':'From account';sheet.querySelector('[name=cat]').innerHTML=opt(k==='in'?inCats():outCats(),'');sheet.querySelector('[name=cat]').dispatchEvent(new Event('change'))});
+ wireOther();
  if(t.type==='tr')$('#lCat').hidden=true}
 function accForm(a){const n=!a;a=a||{name:'',owner:'biz',kind:'bank',open:0};
  open(n?'New account':'Edit account',`<label>Name<input name="name" required value="${esc(a.name)}" placeholder="e.g. CBZ USD Account"></label>
@@ -235,7 +250,7 @@ function recvForm(r){const n=!r;r=r||{supplier:'',desc:'',amount:'',date:td(),va
  <div class="two"><label>Received<input type="date" name="date" value="${r.date}"></label><label>Valid until<input type="date" name="valid" value="${r.valid}"></label></div>
  <label>Status<select name="status">${opt(['Pending','Accepted','Declined','Paid'],r.status)}</select></label>`,fd=>{const v={...fd,amount:+fd.amount};if(n)S.recv.push({id:uid(),...v});else Object.assign(r,v)},{del:n?null:()=>remove('recv',r.id,'Received quote'),noFocus:!n})}
 function budForm(b){const n=!b;b=b||{cat:'Groceries',limit:'',owner:'All'};
- open(n?'New monthly budget':'Edit budget',`<label>Category<select name="cat">${opt(OUTC,b.cat)}</select></label><div class="two"><label>Monthly limit<input name="limit" type="number" step="0.01" required value="${b.limit}"></label><label>Covers<select name="owner">${ownOpts(b.owner,true)}</select></label></div>`,fd=>{const v={cat:fd.cat,limit:+fd.limit,owner:fd.owner};if(n){S.budgets.push({id:uid(),...v});earn('budget')}else Object.assign(b,v)},{del:n?null:()=>remove('budgets',b.id,'Budget')})}
+ open(n?'New monthly budget':'Edit budget',`<label>Category<select name="cat">${opt(outCats(),b.cat)}</select></label>${otherRow}<div class="two"><label>Monthly limit<input name="limit" type="number" step="0.01" required value="${b.limit}"></label><label>Covers<select name="owner">${ownOpts(b.owner,true)}</select></label></div>`,fd=>{const cat=pickCat(fd,'out');if(!cat)return false;const v={cat,limit:+fd.limit,owner:fd.owner};if(n){S.budgets.push({id:uid(),...v});earn('budget')}else Object.assign(b,v)},{del:n?null:()=>remove('budgets',b.id,'Budget')});wireOther()}
 function goalForm(g){const n=!g;g=g||{name:'',target:'',saved:0,due:add(td(),365),owner:'All'};
  open(n?'New financial goal':'Edit goal',`<label>Goal<input name="name" required value="${esc(g.name)}" placeholder="e.g. School fees 2027"></label><div class="two"><label>Target<input name="target" type="number" step="0.01" required value="${g.target}"></label><label>Saved so far<input name="saved" type="number" step="0.01" value="${g.saved}"></label></div><div class="two"><label>Target date<input type="date" name="due" value="${g.due}"></label><label>For<select name="owner">${ownOpts(g.owner,true)}</select></label></div>`,fd=>{const v={name:fd.name.trim(),target:+fd.target,saved:+fd.saved||0,due:fd.due,owner:fd.owner};if(n){S.goals.push({id:uid(),...v});earn('goal')}else Object.assign(g,v)},{del:n?null:()=>remove('goals',g.id,'Goal')})}
 function payForm(title,amount,cat,note,after,type='in'){open(title,`<input class="amtin" name="amount" type="number" step="0.01" required value="${(+amount).toFixed(2)}" aria-label="Amount"><div class="two"><label>Date<input type="date" name="date" value="${td()}"></label><label>${type==='in'?'Into':'From'} account<select name="acc">${accOpts(S.accounts[0]?.id)}</select></label></div><p class="hint">This also records a ${type==='in'?'deposit':'expense'} in Records.</p>`,fd=>{S.tx.push({id:uid(),type,amount:+fd.amount,date:fd.date,acc:fd.acc,cat,note});after(+fd.amount);toast('Recorded')},{ok:'Record'})}

@@ -4,8 +4,8 @@
 
 let USER=null, JWT='', JEXP=0, ISADMIN=false, POINTS=0, BOOK=null, BOOKS=[];
 let live=false, synced={}, setSynced='', flushT=0, flushing=false, saveErr=0, pollT=0;
-const COLS=['accounts','tx','docs','recv','budgets','goals'];
-const SHARED=['cur','company','phone','logo','email','address','pay','signer','wa','names'];
+const COLS=['accounts','tx','docs','recv','budgets','goals','payables'];
+const SHARED=['cur','company','phone','logo','email','address','pay','signer','wa','names','xcats'];
 const clone=v=>JSON.parse(JSON.stringify(v));
 const sharedSet=()=>{const o={};SHARED.forEach(k=>o[k]=S.set[k]??'');return o};
 const RULES={register:[100,'Joining Money Book'],tour:[25,'Taking the feature tour'],photo:[20,'Adding your picture'],daily:[5,'Opening the app (once a day)'],tx:[2,'Each deposit or expense (15 a day)'],doc:[5,'Each quote or invoice (6 a day)'],report:[3,'Sending a report (3 a day)'],tip:[2,'Reading a money tip (5 a day)'],budget:[5,'Setting a budget (3 a day)'],goal:[5,'Setting a goal (3 a day)'],calc:[1,'Using a calculator (5 a day)'],share:[10,'Sharing your book with a partner']};
@@ -149,7 +149,7 @@ async function loadBook(){
   const by={};rows.forEach(r=>(by[r.col]=by[r.col]||[]).push(r));
   const m=(by.meta||[]).find(r=>r.id==='settings');if(m)SHARED.forEach(k=>{if(k in m.data)S.set[k]=m.data[k]});
   synced={};
-  COLS.forEach(c=>{if(by[c]){S[c]=by[c].map(r=>({...r.data,id:r.id}))}synced[c]={};if(by[c])S[c].forEach(x=>synced[c][x.id]=JSON.stringify(x))});
+  COLS.forEach(c=>{if(by[c]){S[c]=by[c].map(r=>({...r.data,id:r.id}))}if(!S[c])S[c]=[];synced[c]={};if(by[c])S[c].forEach(x=>synced[c][x.id]=JSON.stringify(x))});
   setSynced=m?JSON.stringify(sharedSet()):'';
   live=true;localStorage.setItem('mb-book',BOOK.id);
   clearInterval(pollT);pollT=setInterval(()=>{if(!document.hidden&&!veil.classList.contains('on')&&!flushing)pull().catch(()=>{})},30000);
@@ -160,7 +160,7 @@ async function pull(){
   if(m&&JSON.stringify(sharedSet())===setSynced){SHARED.forEach(k=>{if(k in m.data)S.set[k]=m.data[k]});setSynced=JSON.stringify(sharedSet())}
   let changed=false;
   COLS.forEach(c=>{const remote=new Map((by[c]||[]).map(r=>[r.id,{...r.data,id:r.id}])),prev=synced[c]||{},seen=new Set(),out=[],ns={};
-    for(const x of S[c]){seen.add(x.id);const j=JSON.stringify(x);
+    S[c]=S[c]||[];for(const x of S[c]){seen.add(x.id);const j=JSON.stringify(x);
       if(prev[x.id]!==j){out.push(x);if(prev[x.id]!==undefined)ns[x.id]=prev[x.id];continue}
       const r=remote.get(x.id);if(!r){changed=true;continue}
       const rj=JSON.stringify(r);if(rj!==j){for(const k of Object.keys(x))delete x[k];Object.assign(x,r);changed=true}
@@ -173,7 +173,7 @@ function sync(){if(MODE!=='real'||!live)return;clearTimeout(flushT);flushT=setTi
 async function flush(){
   if(flushing){flushT=setTimeout(flush,500);return}flushing=true;setSave('saving');
   try{const ups=[],dels=[],next={};
-    COLS.forEach(c=>{const prev=synced[c]||{},now={};S[c].forEach(x=>{const j=JSON.stringify(x);now[x.id]=j;if(prev[x.id]!==j)ups.push({book_id:BOOK.id,col:c,id:x.id,data:JSON.parse(j)})});
+    COLS.forEach(c=>{const prev=synced[c]||{},now={};(S[c]=S[c]||[]).forEach(x=>{const j=JSON.stringify(x);now[x.id]=j;if(prev[x.id]!==j)ups.push({book_id:BOOK.id,col:c,id:x.id,data:JSON.parse(j)})});
       Object.keys(prev).forEach(id=>{if(!(id in now))dels.push([c,id])});next[c]=now});
     const st=JSON.stringify(sharedSet());if(st!==setSynced)ups.push({book_id:BOOK.id,col:'meta',id:'settings',data:sharedSet()});
     if(!ups.length&&!dels.length){setSave('saved');return}
