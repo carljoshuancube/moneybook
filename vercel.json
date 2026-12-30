@@ -2,14 +2,37 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/auth/:path*", "destination": "https://ep-noisy-sound-bhkzq04y.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth/:path*" },
-    { "source": "/db/:path*", "destination": "https://ep-noisy-sound-bhkzq04y.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1/:path*" }
+    {
+      "source": "/auth/:path*",
+      "destination": "/api/auth?p=:path*"
+    },
+    {
+      "source": "/db/:path*",
+      "destination": "https://ep-noisy-sound-bhkzq04y.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1/:path*"
+    }
   ],
   "headers": [
-    { "source": "/(js|css)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] }
+    {
+      "source": "/(js|css)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
   ]
 }
