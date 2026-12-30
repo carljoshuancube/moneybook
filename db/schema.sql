@@ -198,3 +198,6 @@ alter table public.personal_items enable row level security;
 -- ---------- invites for people without an account ----------
 -- pending_invites(from_user, email, kind, message, status): send_join_request() saves one when the email has no account
 -- and returns 'invited:<email>'; claim_invites() (called at sign-in) turns them into join_requests.
+
+-- ---------- terms and conditions ----------
+alter table public.profiles add column if not exists terms_version text, add column if not exists terms_at timestamptz;

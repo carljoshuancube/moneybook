@@ -306,3 +306,8 @@ html:not(.fm-drawer) .fchev .fl b{display:none}
 .phome small{display:block;font-size:12px;color:var(--mute);font-weight:600}.phome b{display:block;font-size:22px}.phome em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}.phome em i{font-style:normal;color:var(--out);font-weight:700}
 .phome .pnx{border-left:1px solid var(--line);padding-left:12px}.phome .pnx b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phome svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .doc.pay .h>span:last-child{flex:none;padding-left:10px}.pof{white-space:nowrap}
+/* ---------- terms ---------- */
+.wagree{display:flex!important;gap:10px;align-items:flex-start;font-size:13.5px!important;line-height:1.45;color:#e3e9da!important;font-weight:500!important}
+.wagree input{width:22px!important;height:22px;min-height:0!important;flex:none;margin:1px 0 0;accent-color:var(--acc,#c6f432)}
+.wagree a{color:var(--acc,#c6f432)}
+.tlink a{color:var(--acc)}.tsum{margin:4px 0 14px;padding-left:20px}.tsum li{margin:6px 0;font-size:15px}

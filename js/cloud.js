@@ -4,6 +4,8 @@
 
 let USER=null, JWT='', JEXP=0, ISADMIN=false, POINTS=0, BOOK=null, BOOKS=[];
 let live=false, synced={}, setSynced='', flushT=0, flushing=false, saveErr=0, pollT=0;
+const TERMS_V='1.0';
+function termsPending(){try{const t=JSON.parse(localStorage.getItem('mb-terms')||'null');return !!(t&&t.v===TERMS_V&&USER&&t.email===(USER.email||'').toLowerCase())}catch(e){return false}}
 const COLS=['accounts','tx','docs','recv','budgets','goals','payables'];
 const SHARED=['cur','company','phone','logo','email','address','pay','signer','wa','names','xcats'];
 const clone=v=>JSON.parse(JSON.stringify(v));
@@ -62,7 +64,8 @@ function authStep(step,msg){
    signin:()=>`<label>Email<input name="email" type="email" autocomplete="email" required value="${E(AUTH.email)}"></label>${pw('pw','Password','current-password')}
      <button class="wbtn">Sign in ${ic('out')}</button><div class="wrow"><button type="button" class="wlink" data-step="forgot">Forgot password?</button><button type="button" class="wlink" data-step="signup">Create account</button></div>${back}`,
    signup:()=>`<label>Your name<input name="name" autocomplete="name" required value="${E(AUTH.name)}"></label><label>Email<input name="email" type="email" autocomplete="email" required value="${E(AUTH.email)}"></label>${pw('pw','Password (8 or more characters)','new-password')}
-     <button class="wbtn">Create account ${ic('out')}</button><p class="wfine">We'll email you a 6-digit code to confirm it's you.</p><div class="wrow"><button type="button" class="wlink" data-step="signin">I already have an account</button>${back}</div>`,
+     <label class="wagree"><input type="checkbox" name="terms" required> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>, including keeping my login private. My data is not shared with third parties.</span></label>
+     <button class="wbtn">Create account ${ic('out')}</button><p class="wfine">We'll email you a 6-digit code to confirm it's you. Money Book is still in development.</p><div class="wrow"><button type="button" class="wlink" data-step="signin">I already have an account</button>${back}</div>`,
    verify:()=>`<p class="wfine" style="font-size:15px">Enter the 6-digit code we sent to <b>${E(AUTH.email)}</b>. Check spam if it isn't there.</p><label>Code<input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required class="otp"></label>
      <button class="wbtn">Confirm ${ic('check')}</button><div class="wrow"><button type="button" class="wlink" data-resend>Send a new code</button>${back}</div>`,
    forgot:()=>`<p class="wfine" style="font-size:15px">We'll email you a code to set a new password.</p><label>Email<input name="email" type="email" required value="${E(AUTH.email)}"></label><button class="wbtn">Send code</button>${back}`,
@@ -91,7 +94,7 @@ $('#auth').addEventListener('submit',async e=>{e.preventDefault();const fd=Objec
       try{await authApi('sign-in/email',{email:AUTH.email,password:fd.pw})}
       catch(x){if(x.status===403||/verif/i.test(x.message)){authStep('verify','Please confirm your email first. We sent you a code.');return}throw Object.assign(x,{back:'signin'})}
       return bootCloud();}
-    if(st==='signup'){authStep('busy','Creating your account…');
+    if(st==='signup'){if(!fd.terms){toast('Please agree to the Terms and Conditions');return}try{localStorage.setItem('mb-terms',JSON.stringify({email:(AUTH.email||'').toLowerCase(),v:TERMS_V}))}catch(e){}authStep('busy','Creating your account…');
       try{const {data}=await authApi('sign-up/email',{name:AUTH.name,email:AUTH.email,password:fd.pw});
         if(data&&data.user&&data.user.emailVerified)return bootCloud(true);authStep('verify');}
       catch(x){throw Object.assign(x,{back:'signup'})}return}
@@ -128,9 +131,11 @@ async function bootCloud(isNew){
   try{
     const s=await session();if(!s){authStep('signin','Please sign in.');return}
     USER=s.user;await jwt();
-    let p=(await db('profiles?select=name,photo,tour_done'))[0];
-    if(!p){await db('profiles',{method:'POST',body:{name:USER.name||''},prefer:'return=minimal'});p={name:USER.name||'',photo:'',tour_done:false};isNew=true}
-    PROFILE={name:p.name||USER.name||'',photo:p.photo||'',email:USER.email,tour:p.tour_done};
+    let p=(await db('profiles?select=name,photo,tour_done,terms_version'))[0];
+    const tk=termsPending();
+    if(!p){await db('profiles',{method:'POST',body:{name:USER.name||'',...(tk?{terms_version:TERMS_V,terms_at:new Date().toISOString()}:{})},prefer:'return=minimal'});p={name:USER.name||'',photo:'',tour_done:false,terms_version:tk?TERMS_V:null};isNew=true}
+    else if(tk&&p.terms_version!==TERMS_V){p.terms_version=TERMS_V;db('profiles?user_id=eq.'+encodeURIComponent(USER.id),{method:'PATCH',body:{terms_version:TERMS_V,terms_at:new Date().toISOString()},prefer:'return=minimal'}).catch(()=>{})}
+    PROFILE={name:p.name||USER.name||'',photo:p.photo||'',email:USER.email,tour:p.tour_done,terms:p.terms_version||''};
     BOOKS=await rpc('my_books');
     const want=localStorage.getItem('mb-book');BOOK=BOOKS.find(b=>b.id===want)||BOOKS[0];
     MODE='real';await loadBook();
