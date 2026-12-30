@@ -8,12 +8,14 @@ function demoState(){
   const T=td(),days=185,start=add(T,-days);let n=0;const id=()=>'x'+(++n);
   const acc=[
    {id:'biz',name:'Moyo Events Business Account',owner:'biz',kind:'bank',open:5200},
-   {id:'bizcard',name:'Business Visa Card',owner:'biz',kind:'card',open:1800},
+   {id:'bizcard',name:'Business Visa',owner:'biz',kind:'card',open:1800,bank:'CBZ Bank',net:'Visa',ctype:'debit',last4:'4417',exp:'08/28'},
    {id:'cash',name:'Event Cash Box',owner:'biz',kind:'cash',open:350},
    {id:'rudo',name:'Rudo Personal Account',owner:'me',kind:'bank',open:1400},
    {id:'eco',name:'Rudo EcoCash Wallet',owner:'me',kind:'mobile',open:120},
    {id:'tendai',name:'Tendai Salary Account',owner:'partner',kind:'bank',open:2300},
-   {id:'tcard',name:'Tendai Mastercard',owner:'partner',kind:'card',open:600},
+   {id:'tcard',name:'Tendai Mastercard',owner:'partner',kind:'card',open:600,bank:'Stanbic Bank',net:'Mastercard',ctype:'debit',last4:'2290',exp:'03/27'},
+   {id:'rcard',name:'Rudo ZimSwitch',owner:'me',kind:'card',open:60,bank:'FBC Bank',net:'ZimSwitch',ctype:'prepaid',last4:'8813',exp:'11/27'},
+   {id:'ccard',name:'Travel credit card',owner:'joint',kind:'card',open:-420,bank:'CBZ Bank',net:'Mastercard',ctype:'credit',last4:'7051',exp:'05/29',limit:2500},
    {id:'joint',name:'Moyo Joint Household Account',owner:'joint',kind:'bank',open:1900},
    {id:'jsav',name:'Moyo Family Savings',owner:'joint',kind:'savings',open:2400},
    {id:'unit',name:'Moyo Unit Trust',owner:'joint',kind:'invest',open:3000}];
@@ -43,6 +45,10 @@ function demoState(){
     if(dom===4||dom===18)T_(d,'tr',45,'rudo','Transfer','EcoCash top-up','eco');
     if(dom===27)T_(d,'tr',260,'tendai','Transfer','Mastercard repayment','tcard');
     if(dom===27)T_(d,'tr',250,'tendai','Transfer','Monthly savings','jsav');
+    if(dom===9||dom===23)T_(d,'tr',60,'rudo','Transfer','Card load: FBC Bank •••• 8813','rcard');
+    if(wd===4&&rnd()<.5)T_(d,'out',amt(12,40),'rcard',pick(['Groceries','Dining out','Household']),pick(['Spar top-up shop','Chicken Inn lunch','Pick n Pay basics']));
+    if(dom===12)T_(d,'out',amt(60,180),'ccard','Fuel & transport','Fuel and tolls on the Bulawayo road');
+    if(dom===20)T_(d,'tr',120,'joint','Transfer','Credit card repayment','ccard');
     if(dom===2)T_(d,'tr',120,'rudo','Transfer','Monthly savings','jsav');
     if(dom===26)T_(d,'tr',150,'tendai','Transfer','Unit trust debit order','unit');
     if(dom===16)T_(d,'out',amt(150,350),'biz','Investments','Business unit trust top-up');
@@ -85,6 +91,7 @@ function demoState(){
    pb({supplier:'Greenfield Butchery',ref:'GB-552',desc:'Goat meat for the Avondale wedding',cat:'Stock & supplies',amount:640,date:add(T,-40),due:add(T,-10),owner:'biz',paid:640,pays:[{date:add(T,-12),amount:640,acc:'biz'}]})];
   bm.bill=payables[0].id;
   set.xcats={out:['Church pledge'],in:[]};
+  set.bankColors={'CBZ Bank':'#13284f','Stanbic Bank':'#0f5fb3','FBC Bank':'#c0174d'};
   set.targets={rev:11500,exp:6400,inv:450,sav:500};
   for(let k=0;k<6;k++){const d=new Date();d.setDate(20);d.setMonth(d.getMonth()-k);const ds_=ds(d);if(ds_<=T)(goals[0].log=goals[0].log||[]).push({date:ds_,amount:k%2?100:150})}
   return {sample:false,set,accounts:acc,tx,docs,recv,budgets,goals,payables};
