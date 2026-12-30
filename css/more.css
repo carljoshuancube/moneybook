@@ -311,3 +311,14 @@ html:not(.fm-drawer) .fchev .fl b{display:none}
 .wagree input{width:22px!important;height:22px;min-height:0!important;flex:none;margin:1px 0 0;accent-color:var(--acc,#c6f432)}
 .wagree a{color:var(--acc,#c6f432)}
 .tlink a{color:var(--acc)}.tsum{margin:4px 0 14px;padding-left:20px}.tsum li{margin:6px 0;font-size:15px}
+/* ---------- approvals ---------- */
+.wwait{display:grid;gap:10px;justify-items:start}.wwait b{font-size:22px;line-height:1.2;color:#fff}
+.wav{width:64px;height:64px;border-radius:50%;background:#c6f432;color:#11160e;display:grid;place-items:center;font-weight:800;font-size:26px;overflow:hidden}.wav img{width:100%;height:100%;object-fit:cover}
+.wwa{display:flex!important;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#25d366!important;color:#06240f!important}.wwa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.pbadge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--out);color:#fff;font-style:normal;font-size:12px;font-weight:800;vertical-align:middle}
+.pcard{padding:16px;margin-bottom:14px}.pcard .sh h2{font-size:18px;display:flex;gap:8px;align-items:center}
+.prow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.pav{width:44px;height:44px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-weight:800;overflow:hidden}.pav img{width:100%;height:100%;object-fit:cover}
+.pinfo b{display:block}.pinfo small{display:block;color:var(--mute);font-size:12.5px;overflow-wrap:anywhere}
+.pbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:520px){.prow{grid-template-columns:44px minmax(0,1fr)}.pbtn{grid-column:1/-1;justify-content:flex-start}}

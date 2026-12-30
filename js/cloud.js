@@ -57,6 +57,12 @@ function authStep(step,msg){
   const pw=(n,l,auto)=>`<label>${l}<span class="pw"><input name="${n}" type="password" minlength="8" autocomplete="${auto}" required><button type="button" data-showpw>Show</button></span></label>`;
   const back=`<button type="button" class="wlink" data-step="start">Back</button>`;
   const H={
+   wait:()=>`<div class="wwait"><span class="wav">${PROFILE&&PROFILE.photo?`<img src="${E(PROFILE.photo)}" alt="">`:E(((PROFILE&&PROFILE.name)||'?')[0].toUpperCase())}</span><b>Thanks, ${E(((PROFILE&&PROFILE.name)||'').split(' ')[0]||'there')}. Your account is waiting for approval.</b>
+     <p class="wfine" style="font-size:15px">Carl knows everyone who uses Money Book, so each new account is approved by hand. Send him a WhatsApp to let him know it's you. This page opens your money book as soon as you're approved.</p></div>
+     <a class="wbtn wwa" href="${waApprove()}" target="_blank" rel="noopener">${ic('wa')}WhatsApp Carl: +263 77 428 0811</a>
+     <div class="wrow"><button type="button" class="wlink" data-recheck>Check again</button><button type="button" class="wlink" data-wout>Sign out</button></div>`,
+   declined:()=>`<div class="wwait"><b>Your account wasn't approved.</b><p class="wfine" style="font-size:15px">If you think this is a mistake, send Carl a WhatsApp on +263 77 428 0811.</p></div>
+     <a class="wbtn wwa" href="${waApprove(true)}" target="_blank" rel="noopener">${ic('wa')}WhatsApp Carl</a><div class="wrow"><button type="button" class="wlink" data-wout>Sign out</button></div>`,
    start:()=>`${AUTH.known?`<button type="button" class="wbtn" data-cont>${AUTH.known.photo?`<img alt="" src="${E(AUTH.known.photo)}">`:''}<b>Continue as ${E(AUTH.known.name.split(' ')[0])}</b></button>`:''}
      <button type="button" class="${AUTH.known?'wghost':'wbtn'}" data-step="signin">Sign in ${ic('out')}</button>
      <button type="button" class="wghost" data-step="signup">Create a free account</button>
@@ -82,7 +88,8 @@ $('#auth').addEventListener('click',async e=>{const b=e.target.closest('button')
   if(b.dataset.step){authStep(b.dataset.step)}
   else if(b.hasAttribute('data-showpw')){const i=b.previousElementSibling,v=i.type==='password';i.type=v?'text':'password';b.textContent=v?'Hide':'Show'}
   else if(b.hasAttribute('data-demo'))startDemo();
-  else if(b.hasAttribute('data-cont'))bootCloud();
+  else if(b.hasAttribute('data-cont')||b.hasAttribute('data-recheck'))bootCloud();
+  else if(b.hasAttribute('data-wout'))ACT.signOut();
   else if(b.hasAttribute('data-resend')){try{await authApi('email-otp/send-verification-otp',{email:AUTH.email,type:'email-verification'});authStep('verify','A new code is on its way.')}catch(x){authStep('verify',x.message)}}
   else if(b.hasAttribute('data-pick'))pickPhoto(()=>authStep('photo'));
   else if(b.hasAttribute('data-done'))finishEnter();
@@ -133,9 +140,13 @@ async function bootCloud(isNew){
     USER=s.user;await jwt();
     let p=(await db('profiles?select=name,photo,tour_done,terms_version'))[0];
     const tk=termsPending();
-    if(!p){await db('profiles',{method:'POST',body:{name:USER.name||'',...(tk?{terms_version:TERMS_V,terms_at:new Date().toISOString()}:{})},prefer:'return=minimal'});p={name:USER.name||'',photo:'',tour_done:false,terms_version:tk?TERMS_V:null};isNew=true}
+    if(!p){try{localStorage.setItem('mb-new-'+USER.id,'1')}catch(e){}await db('profiles',{method:'POST',body:{name:USER.name||'',...(tk?{terms_version:TERMS_V,terms_at:new Date().toISOString()}:{})},prefer:'return=minimal'});p={name:USER.name||'',photo:'',tour_done:false,terms_version:tk?TERMS_V:null};isNew=true}
     else if(tk&&p.terms_version!==TERMS_V){p.terms_version=TERMS_V;db('profiles?user_id=eq.'+encodeURIComponent(USER.id),{method:'PATCH',body:{terms_version:TERMS_V,terms_at:new Date().toISOString()},prefer:'return=minimal'}).catch(()=>{})}
     PROFILE={name:p.name||USER.name||'',photo:p.photo||'',email:USER.email,tour:p.tour_done,terms:p.terms_version||''};
+    ISADMIN=!!(await rpc('claim_admin').catch(()=>false));
+    const ap=ISADMIN?'approved':await rpc('my_approval').catch(()=>'pending');
+    if(ap!=='approved'){rememberUser();showWaiting(ap);return}
+    try{if(localStorage.getItem('mb-new-'+USER.id)){localStorage.removeItem('mb-new-'+USER.id);isNew=true}}catch(e){}
     BOOKS=await rpc('my_books');
     const want=localStorage.getItem('mb-book');BOOK=BOOKS.find(b=>b.id===want)||BOOKS[0];
     MODE='real';await loadBook();
@@ -147,6 +158,12 @@ async function bootCloud(isNew){
     finishEnter();
   }catch(e){console.error(e);authStep('start',friendly(e))}
 }
+const ADMIN_WA='263774280811';
+function waApprove(again){const n=(PROFILE&&PROFILE.name)||(USER&&USER.name)||'',em=(USER&&USER.email)||'';
+  return 'https://wa.me/'+ADMIN_WA+'?text='+encodeURIComponent(again?`Hi Carl, this is ${n} (${em}). My Ncube Money Book account wasn't approved. Could you have another look?`:`Hi Carl, this is ${n}. I've just registered on Ncube Money Book with ${em}. Please approve my account.`)}
+let waitT=0;
+function showWaiting(st){MODE='';clearTimeout(waitT);authStep(st==='declined'?'declined':'wait');
+  if(st!=='declined')waitT=setTimeout(async function poll(){if(AUTH.step!=='wait')return;try{const a=await rpc('my_approval');if(a==='approved'){toast('You are approved. Welcome!');return bootCloud()}if(a==='declined')return showWaiting('declined')}catch(e){}waitT=setTimeout(poll,20000)},20000)}
 function finishEnter(){enterApp();if(MODE==='real'&&!PROFILE.tour)setTimeout(()=>startTour(),700)}
 async function loadBook(){
   const rows=await db(`items?book_id=eq.${BOOK.id}&select=col,id,data`);

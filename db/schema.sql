@@ -201,3 +201,10 @@ alter table public.personal_items enable row level security;
 
 -- ---------- terms and conditions ----------
 alter table public.profiles add column if not exists terms_version text, add column if not exists terms_at timestamptz;
+
+-- ---------- admin approval ----------
+-- profiles.approved / declined / approved_at / approved_by. Members can't set these themselves:
+-- insert/update on profiles are granted only on (user_id,name,photo,phone,tour_done,terms_version,terms_at).
+-- is_approved() = admin or approved profile. in_book(), personal_items' policy and the RPCs
+-- my_books, earn, send_join_request, respond_join_request, share_book, claim_invites check it.
+-- Admin RPCs: pending_members(), set_approval(p_user, p_ok); my_approval() for the member.
