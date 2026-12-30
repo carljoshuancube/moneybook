@@ -71,7 +71,7 @@ function authStep(step,msg){
      <button type="button" class="wbtn" data-done>${PROFILE.photo?'Continue':'Skip for now'} ${ic('out')}</button>`,
    busy:()=>`<div class="wbusy"><span class="spin"></span><b>${E(msg||'Opening your money book…')}</b></div>`
   };
-  f.innerHTML=H[step]()+(msg&&step!=='busy'?`<p class="err" role="alert">${E(msg)}</p>`:'');
+  f.innerHTML=H[step]()+(msg&&step!=='busy'?`<p class="${/^(Create your account|A new code|Password changed|Email confirmed)/.test(msg)?'wnote':'err'}" role="alert">${E(msg)}</p>`:'');
   $('#wsub').hidden=step!=='start';
   const first=f.querySelector('input');if(first&&step!=='start')setTimeout(()=>first.focus(),60);
 }
@@ -135,7 +135,7 @@ async function bootCloud(isNew){
     const want=localStorage.getItem('mb-book');BOOK=BOOKS.find(b=>b.id===want)||BOOKS[0];
     MODE='real';await loadBook();
     rpc('claim_admin').then(a=>{ISADMIN=!!a;render();if(ISADMIN&&localStorage.getItem('mb-mode')==='admin'&&ACT.admin)setTimeout(()=>ACT.admin(),400)}).catch(()=>{});
-    loadRequests();loadPeople();loadHundred();
+    rpc('claim_invites').catch(()=>0).finally(()=>loadRequests());loadPeople();loadHundred();
     if(isNew)earn('register');earn('daily');loadPoints();loadCMS();
     rememberUser();
     if(isNew&&!PROFILE.photo){authStep('photo');return}
@@ -207,5 +207,6 @@ function enterApp(){ui.view=location.hash==='#admin'?'home':'home';ui.own='All';
   if(location.hash==='#admin'&&ACT.admin)setTimeout(()=>ACT.admin(),300);
   const id=location.hash.slice(1);if(id&&typeof openDeep==='function')setTimeout(()=>openDeep(id),300)}
 (async()=>{paintWelcome();authStep('start');
-  try{const s=await session();if(s){AUTH.known={name:s.user.name||lastUser()?.name||'you',photo:lastUser()?.photo||''};authStep('start')}}catch(e){}
+  const su=new URLSearchParams(location.search).get('signup');if(su){AUTH.email=su.trim().toLowerCase();history.replaceState(null,'',location.pathname);authStep('signup','Create your account with this email to see the request waiting for you.')}
+  try{const s=await session();if(s){AUTH.known={name:s.user.name||lastUser()?.name||'you',photo:lastUser()?.photo||''};if(AUTH.step==='start')authStep('start')}}catch(e){}
 })();

@@ -13,7 +13,7 @@
 <script>try{var s=localStorage.getItem('mb-fm');if(s&&s!=='folded'&&innerWidth>=900)document.documentElement.className='fm-'+s;var l=JSON.parse(localStorage.getItem('mb-look')||'{}');if(l.theme&&l.theme!=='auto')document.documentElement.dataset.theme=l.theme}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous">
 <link rel="stylesheet" href="css/app.css">
 <link rel="stylesheet" href="css/more.css">
 </head>
@@ -33,7 +33,7 @@
   <button class="ib fmb" id="fmBtn" aria-label="Open menu" aria-expanded="false" aria-controls="fm"><span class="bars"><i></i><i></i><i></i></span></button>
   <div class="ava" id="ava">MB</div>
   <div class="who"><b id="hello">Money Book</b><small><span id="today"></span><i id="saveDot" data-s="saved" title="All changes saved"></i></small></div>
-  <button class="ib" id="sendToday" aria-label="Send today's report to WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></button>
+  <button class="ib" id="sendToday" aria-label="Share to WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></button>
   <button class="ib" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg></button>
 </header>
 <div class="modebar" id="modebar" hidden role="group" aria-label="Switch view"><button data-mode="user" aria-pressed="true">User app</button><button data-mode="admin" aria-pressed="false">Admin dashboard</button></div>
@@ -62,5 +62,7 @@
 <script src="js/features-d.js"></script>
 <script src="js/hundred.js"></script>
 <script src="js/demo.js"></script>
+<script src="js/vendor/html-to-image.js"></script>
+<script src="js/share.js"></script>
 </body>
 </html>

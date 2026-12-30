@@ -288,3 +288,4 @@ html:not(.fm-drawer) .fchev .fl b{display:none}
 .hrow.done .htx b{text-decoration:line-through;text-decoration-thickness:2px;opacity:.6}
 .hcap{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:800;font-size:13px;background:var(--hc);color:var(--ho);padding:6px 12px;border-radius:99px;justify-self:start}.hcap svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4}
 .link svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;vertical-align:-2px;margin-right:4px}
+.wnote{margin:0!important;color:#d9f59a!important;font-size:14px!important;font-weight:700}

@@ -16,6 +16,8 @@ A mobile-first money app: record deposits, expenses and transfers across busines
 - **Fold Menu** navigation, dark/light themes and 8 accent colours.
 - **0–100**: a personal list of up to 100 desires in three groups. *You* things have dates, times, reminders and calendar export; *Money* things have prices, quantities, extra costs, savings and a monthly saving target; *God* things are prayer notes that can be marked answered with a testimony. Saved per person in `personal_items`.
 - **Joint books**: couples send a request to join (invite into my book, or ask to join theirs); the partner accepts from their dashboard.
+- **WhatsApp invites**: a request to someone without an account is saved and sent as a WhatsApp message with a sign-up link (`/?signup=email`); it turns into a normal request when they register.
+- **Share any page as a picture**: the WhatsApp button (and Share this page in the menu) makes a branded JPEG of the current screen for the phone's share sheet. Uses html-to-image (MIT) in `js/vendor`.
 - **Admin/User switch** for admins, with an admin dashboard in Backstage.
 - **Demo**: the fictional Moyo family (Moyo Events & Catering, Harare) with four months of records and every section filled. Open it from the welcome screen or at `/#demo`. Nothing in the demo is saved.
 

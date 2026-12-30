@@ -194,3 +194,7 @@ create table if not exists public.personal_items(user_id text not null default a
 alter table public.personal_items enable row level security;
 -- policy personal_own: user_id = auth.user_id() for all operations
 -- earn() also awards 'wish' (2 pts, 10 a day) and 'wishdone' (10 pts, 5 a day)
+
+-- ---------- invites for people without an account ----------
+-- pending_invites(from_user, email, kind, message, status): send_join_request() saves one when the email has no account
+-- and returns 'invited:<email>'; claim_invites() (called at sign-in) turns them into join_requests.
