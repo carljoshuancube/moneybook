@@ -28,7 +28,7 @@ body.lock{overflow:hidden}
 .pw{position:relative;display:block}.pw input{padding-right:70px!important}
 
 /* ---------- Fold Menu ---------- */
-.bars{display:grid;gap:4px;width:20px}.bars i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .25s}.bars i:nth-child(2){width:62%;background:var(--acc)}
+.fmb .bars,.fm-icon .bars{display:grid;gap:4px;width:20px}.fmb .bars i,.fm-icon .bars i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .25s}.fmb .bars i:nth-child(2),.fm-icon .bars i:nth-child(2){width:62%;background:var(--acc)}
 .fmb:hover .bars i,.fm-icon:hover .bars i{width:100%}
 .fm-icon{position:fixed;z-index:30;right:10px;top:50%;width:48px;height:48px;border-radius:50%;border:1px solid var(--sline);background:var(--sb);color:var(--sfg);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.22);transform:translateY(-50%);transition:transform .45s cubic-bezier(.65,0,.25,1),opacity .3s;opacity:0;pointer-events:none}
 html.fm-past.fm-folded:not(.fm-hide) .fm-icon{opacity:1;pointer-events:auto}
