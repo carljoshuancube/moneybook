@@ -208,3 +208,10 @@ alter table public.profiles add column if not exists terms_version text, add col
 -- is_approved() = admin or approved profile. in_book(), personal_items' policy and the RPCs
 -- my_books, earn, send_join_request, respond_join_request, share_book, claim_invites check it.
 -- Admin RPCs: pending_members(), set_approval(p_user, p_ok); my_approval() for the member.
+
+-- ---------- inbox, CUBE AI news and push ----------
+-- messages(book_id, sender, sender_name, body): joint-book chat, readable/writable by members of the book (in_book),
+--   sender and sender_name are filled by the msg_fill() trigger.
+-- announcements(title, body, created_by, pushed): CUBE AI news; approved members read, admins write.
+-- push_subs(endpoint, user_id, p256dh, auth): each member's own Web Push subscriptions.
+-- push_targets() / drop_push(text[]): admin-only, used by api/push.js with the admin's own token.
