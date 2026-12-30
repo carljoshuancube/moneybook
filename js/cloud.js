@@ -134,7 +134,8 @@ async function bootCloud(isNew){
     BOOKS=await rpc('my_books');
     const want=localStorage.getItem('mb-book');BOOK=BOOKS.find(b=>b.id===want)||BOOKS[0];
     MODE='real';await loadBook();
-    rpc('claim_admin').then(a=>{ISADMIN=!!a;render()}).catch(()=>{});
+    rpc('claim_admin').then(a=>{ISADMIN=!!a;render();if(ISADMIN&&localStorage.getItem('mb-mode')==='admin'&&ACT.admin)setTimeout(()=>ACT.admin(),400)}).catch(()=>{});
+    loadRequests();loadPeople();
     if(isNew)earn('register');earn('daily');loadPoints();loadCMS();
     rememberUser();
     if(isNew&&!PROFILE.photo){authStep('photo');return}
@@ -195,18 +196,6 @@ function earn(a){
 async function loadPoints(){try{POINTS=await rpc('my_points');PHIST=await db('points?select=action,pts,at&order=at.desc&limit=40')}catch(e){}paintPoints()}
 function pointsPop(n){const el=document.createElement('div');el.className='ppop';el.textContent='+'+n+' points';document.body.append(el);setTimeout(()=>el.remove(),1800)}
 function paintPoints(){document.querySelectorAll('[data-points]').forEach(e=>e.textContent=POINTS.toLocaleString('en-US'));if(ui.view==='card')render()}
-
-/* ---------- partner sharing and books ---------- */
-ACT.shareBook=async()=>{
-  let people=[];try{people=await rpc('book_people',{p_book:BOOK.id})}catch(e){}
-  open('Share your money book',`<p class="hint" style="margin:0">Your partner registers first, then you add their email. You both see and edit the same book.</p>
-   <label>Partner's email<input name="email" type="email" required placeholder="name@gmail.com"></label>
-   ${people.length?`<div><p class="lbl">People in "${esc(BOOK.name)}"</p>${people.map(p=>`<div class="row" style="cursor:default"><span class="ri">${esc((p.name||'?')[0])}</span><span class="rt"><b>${esc(p.name)}</b><small>${esc(p.email)} · ${esc(p.role)}</small></span></div>`).join('')}</div>`:''}
-   ${BOOKS.length>1?`<div><p class="lbl">Books you can open</p>${BOOKS.map(b=>`<button type="button" class="row" data-book="${b.id}"><span class="ri">${ic(b.id===BOOK.id?'check':'list')}</span><span class="rt"><b>${esc(b.mine?'My money book':'Shared with me')}</b><small>${b.id===BOOK.id?'Open now':'Tap to switch'}</small></span></button>`).join('')}</div>`:''}`,
-   fd=>{rpc('share_book',{p_book:BOOK.id,p_email:fd.email.trim()}).then(n=>{toast('Shared with '+(n||fd.email));earn('share')}).catch(e=>toast(friendly(e)))},{ok:'Share'});
-};
-CLICK.push((b,d)=>{if(!d.book)return;const nb=BOOKS.find(x=>x.id===d.book);if(!nb||nb.id===BOOK.id)return true;
-  close();flush().finally(async()=>{BOOK=nb;ui.loading=true;render();try{await loadBook()}catch(e){toast(friendly(e))}ui.loading=false;render();toast('Opened '+(nb.mine?'your book':'the shared book'))});return true});
 
 /* ---------- demo and sign-out ---------- */
 function startDemo(){MODE='demo';S=sampleState();S.sample=false;S.set={...S.set,...look()};PROFILE={name:'Rudo Moyo',photo:'',email:''};POINTS=340;

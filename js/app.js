@@ -1,8 +1,8 @@
 'use strict';
 /* Ncube Money Book: core app (records, papers, plan, reports, PDFs, WhatsApp). */
 let MODE='';                       // '' before sign-in, 'real' signed in, 'demo'
-const OWNK=['biz','me','partner'];
-const ownName=k=>k==='All'?'Everyone':(S.set.names&&S.set.names[k])||({biz:'Business',me:'Me',partner:'Partner'})[k]||k;
+const OWNK=['biz','me','partner','joint'];
+const ownName=k=>k==='All'?'Everyone':(S.set.names&&S.set.names[k])||({biz:'Business',me:'Me',partner:'Partner',joint:'Joint'})[k]||k;
 const ownShort=k=>ownName(k).split(' ')[0];
 const VIEWS={},ACT={},CLICK=[],AFTER=[];
 const ACC={lime:['#c6f432','#11160e'],emerald:['#19c37d','#03150c'],ocean:['#2f8fff','#ffffff'],gold:['#f5b82e','#1a1204'],coral:['#ff6b57','#ffffff'],rose:['#ff4f8b','#ffffff'],violet:['#8a6cff','#ffffff'],mist:['#dfe6dc','#11160e']};
@@ -252,7 +252,7 @@ function setForm(){const s=S.set;const nm=s.names||{};
  <div class="two"><label>Email on papers<input name="email" type="email" value="${esc(s.email)}"></label><label>Signed by<input name="signer" value="${esc(s.signer)}"></label></div>
  <label>Address on papers<input name="address" value="${esc(s.address)}"></label>
  <label>Payment info on invoices<textarea name="pay" rows="3">${esc(s.pay)}</textarea></label>
- ${MODE==='real'?`<button type="button" class="btn g" style="width:100%" data-act="shareBook">${ic('tr')}Share this book with your partner</button>`:''}
+ ${MODE==='real'?`<button type="button" class="btn g" style="width:100%" data-act="shareBook">${ic('tr')}Joint book with your partner</button>`:''}
  <div class="cta" style="margin-top:4px"><button type="button" class="btn g" data-act="tour">${ic('plan')}Feature tour</button>${ISADMIN?`<button type="button" class="btn g" data-act="admin">${ic('edit')}Backstage</button>`:`<button type="button" class="btn g" data-act="card">${ic('card')}Loyalty card</button>`}</div>
  <div class="cta" style="margin-top:0"><button type="button" class="btn g" id="saveSess">${ic('pdf')}Export backup</button><button type="button" class="btn g" style="color:var(--out)" data-act="signOut">Sign out</button></div>
  <p class="hint">${MODE==='real'?'Your records save to your account automatically, so you can sign in on any phone.':'Demo mode: nothing you change here is saved.'}</p>`,fd=>{

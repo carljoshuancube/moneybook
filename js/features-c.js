@@ -61,23 +61,28 @@ addEventListener('resize',()=>{if(TI>=0)tourStep()});
 const FLD={
  tip:[['title','Title','text'],['cat','Category','sel:Budgeting,Saving,Habits,Family,Business,Everyday'],['date','Date','date'],['mins','Minutes to read','number'],['summary','Summary','area'],['img','Banner image','image'],['body','Article (blank line between paragraphs, "## " for subheadings)','big']],
  deal:[['title','Title','text'],['supplier','Supplier','text'],['logo','Supplier logo','logo'],['cat','Category','sel:Food,Travel,Business,Learning,Shopping,Health,Services'],['figure','Big figure (e.g. 15% off)','text'],['until','Valid until','date'],['points','Points needed to unlock','number'],['code','Discount code','text'],['wa','Supplier WhatsApp number','text'],['img','Banner image (optional)','image'],['summary','Summary','area'],['offer','The offer','area'],['howto','How to redeem','area'],['terms','Terms','area'],['sample','Mark as sample','check']]};
-let BS={cat:'tip',sel:null,q:'',del:0,stats:null};
+let BS={cat:'dash',sel:null,q:'',del:0,stats:null};
 const bsList=c=>c==='tip'?tipsLive():dealsLive();
 const baseOf=(c,id)=>(c==='tip'?TIPS:DEALS).find(x=>x.id===id);
-ACT.admin=async()=>{if(!ISADMIN){toast('Backstage is for admins only');return}close();fmState('folded');$('#bs').hidden=false;document.body.classList.add('lock');paintBS();if(location.hash!=='#admin')history.replaceState(null,'','#admin')};
-function closeBS(){$('#bs').hidden=true;document.body.classList.remove('lock');history.replaceState(null,'',location.pathname);render()}
+ACT.admin=async()=>{if(!ISADMIN){toast('Backstage is for admins only');return}close();fmState('folded');BS.stats=null;$('#bs').hidden=false;document.body.classList.add('lock');try{localStorage.setItem('mb-mode','admin')}catch(e){}paintBS();if(location.hash!=='#admin')history.replaceState(null,'','#admin')};
+function closeBS(){$('#bs').hidden=true;document.body.classList.remove('lock');try{localStorage.setItem('mb-mode','user')}catch(e){}history.replaceState(null,'',location.pathname);render()}
+const modeSwitch=a=>`<div class="modebar in" role="group" aria-label="Switch view"><button data-mode="user" aria-pressed="${!a}">User app</button><button data-mode="admin" aria-pressed="${a}">Admin dashboard</button></div>`;
+AFTER.push(()=>{const m=$('#modebar');m.hidden=!(ISADMIN&&MODE==='real');m.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode==='user')))});
+CLICK.unshift((b,d)=>{if(!d.mode)return;if(d.mode==='admin'){if($('#bs').hidden)ACT.admin()}else if(!$('#bs').hidden)closeBS();return true});
 function paintBS(){const c=BS.cat,L=['tip','deal'].includes(c)?bsList(c).filter(x=>!BS.q||(x.title+' '+(x.supplier||'')).toLowerCase().includes(BS.q.toLowerCase())):[];
   const it=L.find(x=>x.id===BS.sel);
-  $('#bs').innerHTML=`<header class="bsh"><b><span class="bsl">MB</span>Backstage</b><span><button class="btn g sm2" data-bs="export">${ic('pdf')}Export</button><button class="btn g sm2" data-act="signOut">Sign out</button><button class="ib" data-bs="close" aria-label="Close">${ic('x')}</button></span></header>
-  <div class="bsg"><nav class="bsc">${[['tip','Money tips',tipsLive().length],['deal','Deals',dealsLive().length],['members','Members',BS.stats?BS.stats.users:'…'],['admins','Admins','']].map(([k,l,n])=>`<button data-bscat="${k}" aria-current="${c===k}">${l}<em>${n}</em></button>`).join('')}<p class="hint">Changes save to the shared database and show for every member straight away.</p></nav>
+  $('#bs').innerHTML=`<header class="bsh"><b><span class="bsl">MB</span><span class="bsn">Backstage</span></b>${modeSwitch(true)}<span><button class="btn g sm2" data-bs="export">${ic('pdf')}Export</button><button class="btn g sm2" data-act="signOut">Sign out</button><button class="ib" data-bs="close" aria-label="Close">${ic('x')}</button></span></header>
+  <div class="bsg"><nav class="bsc">${[['dash','Dashboard',''],['tip','Money tips',tipsLive().length],['deal','Deals',dealsLive().length],['admins','Admins','']].map(([k,l,n])=>`<button data-bscat="${k}" aria-current="${c===k}">${l}<em>${n}</em></button>`).join('')}<p class="hint">Changes save to the shared database and show for every member straight away.</p></nav>
   ${['tip','deal'].includes(c)?`<section class="bsm"><div class="bsq"><input class="search" id="bsq" placeholder="Search" value="${esc(BS.q)}"><button class="btn p" data-bs="add">${ic('plus')}Add</button></div>
    <div class="bsi">${L.map(x=>`<button data-bssel="${esc(x.id)}" aria-current="${x.id===BS.sel}"><span class="bst" style="${c==='deal'&&logoOf(x.logo)&&!x.img?'background:'+logoOf(x.logo).bg:artCSS(x.cat,x.img)}">${c==='deal'&&logoOf(x.logo)&&!x.img?`<img src="logos/${x.logo}.png" alt="">`:''}</span><span><b>${esc(x.title)}</b><small>${esc(c==='deal'?x.supplier:x.cat)}${x._edited?' · edited':x._new?' · added':''}</small></span></button>`).join('')||'<p class="empty">Nothing yet.</p>'}</div></section>
    <section class="bse" id="bse">${it||BS.sel==='__new'?editor(c,it||{id:'n'+uid(),_new:true,date:td(),cat:c==='tip'?'Budgeting':'Food'}):'<p class="empty">Choose an item to edit, or tap Add.</p>'}</section>`
-  :c==='members'?`<section class="bsm wide">${BS.stats?`<div class="kpis k4"><div class="kpi"><small>Members</small><b>${BS.stats.users}</b></div><div class="kpi"><small>Verified</small><b>${BS.stats.verified}</b></div><div class="kpi"><small>Books</small><b>${BS.stats.books}</b></div><div class="kpi"><small>Points given</small><b>${(+BS.stats.points).toLocaleString('en-US')}</b></div></div>
+  :c==='dash'?`<section class="bsm wide"><h2 class="bsh2">Hello, ${esc((PROFILE.name||'Admin').split(' ')[0])}</h2><p class="muted" style="margin-bottom:14px">How Money Book is doing. Use the switch above to go back to your own money book.</p>${BS.stats?`<div class="kpis k4"><div class="kpi"><small>Members</small><b>${BS.stats.users}</b></div><div class="kpi"><small>Verified</small><b>${BS.stats.verified}</b></div><div class="kpi"><small>Books</small><b>${BS.stats.books}</b></div><div class="kpi"><small>Points given</small><b>${(+BS.stats.points).toLocaleString('en-US')}</b></div></div>
+     <div class="kpis k4" style="margin-top:10px"><div class="kpi"><small>Entries recorded</small><b>${(+BS.stats.entries).toLocaleString('en-US')}</b></div><div class="kpi"><small>Money tips live</small><b>${tipsLive().length}</b></div><div class="kpi"><small>Deals live</small><b>${dealsLive().length}</b><em>${dealsLive().filter(d=>d.sample).length} samples</em></div><div class="kpi"><small>Joint books</small><b>${BS.stats.joint??'—'}</b></div></div>
+     <div class="cta"><button class="btn p" data-bsnew="tip">${ic('plus')}New money tip</button><button class="btn d" data-bsnew="deal">${ic('plus')}New deal</button></div>
      <div class="card" style="margin-top:14px"><table class="tbl"><thead><tr><th>Newest members</th><th>Email</th><th class="r">Joined</th></tr></thead><tbody>${(BS.stats.recent||[]).map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td class="r">${new Date(r.at).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Loading…</p>'}</section>`
   :`<section class="bsm wide"><form class="f" id="addAdmin"><p>Admins can publish tips and deals. The person must register and confirm their email first.</p><label>Email of the new admin<input name="email" type="email" required></label><button class="btn p">Add admin</button></form></section>`}
   </div>`;
-  if(c==='members'&&!BS.stats)rpc('admin_stats').then(s=>{BS.stats=s;paintBS()}).catch(e=>toast(friendly(e)));
+  if(c==='dash'&&!BS.stats)rpc('admin_stats').then(s=>{BS.stats=s;paintBS()}).catch(e=>toast(friendly(e)));
   const q=$('#bsq');if(q)q.oninput=()=>{BS.q=q.value;const p=q.selectionStart;paintBS();const n=$('#bsq');n.focus();n.setSelectionRange(p,p)};
   const aa=$('#addAdmin');if(aa)aa.onsubmit=e=>{e.preventDefault();rpc('add_admin',{p_email:aa.email.value.trim()}).then(()=>{toast('Admin added');aa.reset()}).catch(x=>toast(friendly(x)))};
   const f=$('#bsf');if(f)wireEditor(f);
@@ -105,6 +110,7 @@ function wireEditor(f){
 function setImg(f,k,v){f.elements[k].value=v;const p=f.elements[k].previousElementSibling;p.style.backgroundImage=v?`url('${v}')`:'';p.textContent=v?'':'No image'}
 CLICK.push((b,d)=>{if(!b.closest('#bs'))return;
   if(d.bscat){BS.cat=d.bscat;BS.sel=null;BS.del=0;paintBS();return true}
+  if(d.bsnew){BS.cat=d.bsnew;BS.sel='__new';paintBS();return true}
   if(d.bssel){BS.sel=d.bssel;BS.del=0;paintBS();if(innerWidth<900)setTimeout(()=>$('#bse')?.scrollIntoView({behavior:'smooth'}),50);return true}
   const a=d.bs;if(!a)return;
   if(a==='close'){closeBS();return true}

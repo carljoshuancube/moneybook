@@ -184,3 +184,7 @@ grant execute on all functions in schema public to authenticated;
 revoke execute on all functions in schema public from public;
 revoke execute on all functions in schema public from anonymous;
 grant execute on all functions in schema public to authenticated;
+
+-- ---------- couples: join requests ----------
+-- join_requests table, send_join_request, respond_join_request, cancel_join_request,
+-- leave_book and my_requests were added on 2026-12-30; see db/joint.sql.
