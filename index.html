@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="fm-folded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ncube Money Book</title>
+<meta name="description" content="Record deposits and expenses, send quotations and invoices, set budgets and goals, use mortgage and investment calculators, read money tips, unlock deals and earn loyalty points.">
+<meta name="theme-color" content="#0a0c09">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>try{var s=localStorage.getItem('mb-fm');if(s&&s!=='folded'&&innerWidth>=900)document.documentElement.className='fm-'+s;var l=JSON.parse(localStorage.getItem('mb-look')||'{}');if(l.theme&&l.theme!=='auto')document.documentElement.dataset.theme=l.theme}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/more.css">
+</head>
+<body>
+<div class="welcome" id="welcome">
+  <img id="wimg" src="welcome.jpg" alt="">
+  <div class="wbox">
+    <small id="wkick">Ncube Money Book</small>
+    <h1 id="wtitle">Welcome</h1>
+    <p id="wsub">Record, plan and save. Quotes, invoices, budgets, calculators, money tips, deals and a loyalty card in one place.</p>
+    <form class="login on" id="auth" autocomplete="on" novalidate></form>
+  </div>
+</div>
+
+<div class="app">
+<header class="top">
+  <button class="ib fmb" id="fmBtn" aria-label="Open menu" aria-expanded="false" aria-controls="fm"><span class="bars"><i></i><i></i><i></i></span></button>
+  <div class="ava" id="ava">MB</div>
+  <div class="who"><b id="hello">Money Book</b><small><span id="today"></span><i id="saveDot" data-s="saved" title="All changes saved"></i></small></div>
+  <button class="ib" id="sendToday" aria-label="Send today's report to WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></button>
+  <button class="ib" id="openSet" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg></button>
+</header>
+<main id="view"></main>
+</div>
+
+<button class="fm-icon" id="fmIcon" aria-label="Open menu" aria-expanded="false" aria-controls="fm"><span class="bars"><i></i><i></i><i></i></span></button>
+<div class="fm-back" id="fmBack"></div>
+<nav class="fm" id="fm" aria-label="Main menu"></nav>
+
+<button class="fab" id="fab" aria-label="New expense"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="veil" id="veil"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="tbtn"></button></div>
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Article"></div>
+<div class="sp" id="sp" hidden role="dialog" aria-modal="true" aria-label="Deal"></div>
+<div class="bs" id="bs" hidden role="dialog" aria-modal="true" aria-label="Backstage"></div>
+<div class="tour" id="tour" hidden><div class="tring" id="tring"></div><div class="tcard" id="tcard" role="dialog" aria-live="polite"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+<script src="js/app.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/features-a.js"></script>
+<script src="js/features-b.js"></script>
+<script src="js/features-c.js"></script>
+</body>
+</html>

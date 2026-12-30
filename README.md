@@ -1,0 +1,37 @@
+# Ncube Money Book
+
+A mobile-first money app: record deposits, expenses and transfers across business and personal accounts, send quotations and invoices with your own logo, set budgets and goals, and send daily reports to WhatsApp as text and PDF.
+
+## Features
+
+- **Accounts for everyone**: register with email and a 6-digit email code; sign in on any phone; reset a forgotten password by code.
+- **Your picture**: add a profile photo; it greets you on the welcome screen when the app opens.
+- **Shared book**: invite a partner by email so you both see and edit the same records.
+- **Insights**: spending by category (donut), budget health table with 6-month sparklines, six-month trend, biggest changes and plain-language notes.
+- **Calculators**: mortgage (with extra payments, payoff date and yearly schedule) and investment (monthly additions, contribution growth, inflation, yearly table, "make this a goal").
+- **Money tips**: Spotlight Feed carousel, full-screen reader, shareable 1080×1350 images.
+- **Deals**: Spotlight cards and full-frame profiles with tabs, swipe-to-next, unlock codes with points, shareable 1080×1920 images.
+- **Loyalty card**: points for using the app (rules and daily caps enforced in the database), Bronze to Platinum tiers.
+- **Feature tour** for new members, and **Backstage** for admins to publish tips and deals, see members and add admins.
+- **Fold Menu** navigation, dark/light themes and 8 accent colours.
+- **Demo mode** with made-up data for visitors.
+
+## How it's built
+
+Static site (no build step) on Vercel, with Neon for accounts and data.
+
+| Path | What |
+|---|---|
+| `index.html`, `css/`, `js/` | the app (`app.js` core, `cloud.js` accounts and saving, `features-a/b/c.js` new features) |
+| `vercel.json` | rewrites `/auth/*` to Neon Auth and `/db/*` to the Neon Data API, so sign-in cookies are first-party |
+| `db/schema.sql` | tables, row-level security, points rules and admin functions |
+
+Neon project: `moneybook` (`purple-pond-45925583`), branch `main`.
+
+## Admins
+
+The verified account `carlncube@gmail.com` becomes admin automatically on first sign-in. Admins can add other admins in Backstage → Admins (the person must register first). Open Backstage from the menu or at `/#admin`.
+
+## Deploying to another domain
+
+Add the new web address to Neon Auth's trusted domains (Neon console → Auth → Domains), otherwise sign-in is refused from that address.
